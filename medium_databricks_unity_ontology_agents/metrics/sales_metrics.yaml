@@ -1,0 +1,60 @@
+version: 1.1
+comment: Bakehouse sales at transaction line grain. Amounts use the stored price units.
+source: |
+  SELECT t.transactionID, t.customerID, t.franchiseID, t.dateTime, t.product,
+         t.quantity, t.totalPrice, t.paymentMethod,
+         c.country AS customer_country, f.country AS franchise_country,
+         CASE
+           WHEN NULLIF(TRIM(c.country), '') IS NULL OR NULLIF(TRIM(f.country), '') IS NULL THEN 'Unknown'
+           WHEN LOWER(TRIM(c.country)) = LOWER(TRIM(f.country)) THEN 'Domestic'
+           ELSE 'Cross-border'
+         END AS market
+  FROM {namespace}.transactions AS t
+  LEFT JOIN {namespace}.customers AS c ON t.customerID = c.customerID
+  LEFT JOIN {namespace}.franchises AS f ON t.franchiseID = f.franchiseID
+dimensions:
+  - name: sale_date
+    expr: CAST(dateTime AS DATE)
+  - name: product
+    expr: product
+  - name: payment_method
+    expr: paymentMethod
+  - name: customer_country
+    expr: customer_country
+  - name: franchise_country
+    expr: franchise_country
+  - name: market
+    expr: market
+    comment: Domestic when customer and franchise countries match, cross-border when different. Missing countries are unknown.
+measures:
+  - name: transaction_count
+    expr: COUNT(DISTINCT transactionID)
+  - name: units_sold
+    expr: SUM(quantity)
+  - name: sales_revenue
+    expr: SUM(totalPrice)
+    comment: Sum the stored line totals once. Each total already includes quantity.
+  - name: purchasing_customers
+    expr: COUNT(DISTINCT customerID)
+  - name: selling_franchises
+    expr: COUNT(DISTINCT franchiseID)
+  - name: products_sold
+    expr: COUNT(DISTINCT product)
+  - name: payment_methods_used
+    expr: COUNT(DISTINCT paymentMethod)
+  - name: largest_line_amount
+    expr: MAX(totalPrice)
+  - name: multi_unit_revenue
+    expr: SUM(CASE WHEN quantity > 1 THEN totalPrice ELSE 0 END)
+  - name: bulk_sales_revenue
+    expr: SUM(CASE WHEN quantity >= 5 THEN totalPrice ELSE 0 END)
+    comment: Bulk purchases contain at least five units on a single line.
+  - name: bulk_customers
+    expr: COUNT(DISTINCT CASE WHEN quantity >= 5 THEN customerID END)
+    comment: Customers with at least one bulk purchase.
+  - name: cross_border_revenue
+    expr: SUM(CASE WHEN market = 'Cross-border' THEN totalPrice ELSE 0 END)
+  - name: cross_border_customers
+    expr: COUNT(DISTINCT CASE WHEN market = 'Cross-border' THEN customerID END)
+  - name: domestic_revenue
+    expr: SUM(CASE WHEN market = 'Domestic' THEN totalPrice ELSE 0 END)

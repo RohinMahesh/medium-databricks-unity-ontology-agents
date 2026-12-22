@@ -1,0 +1,51 @@
+case_id,category,question,expected
+C01,control,How many distinct transactions were recorded?,3333
+C02,control,How many individual units were sold?,22157
+C03,control,What was total sales revenue?,66471
+C04,control,How many distinct customers made a purchase?,300
+C05,control,How many different franchises recorded sales?,48
+C06,control,How many different products were sold?,6
+C07,control,How many distinct payment methods were used?,3
+C08,control,What was the largest sales line amount?,180
+C09,control,How many review records were received?,204
+C10,control,How many different franchises received a review?,48
+J01,jargon,How many Power Buyers do we have?,43
+J02,jargon,What was total lifetime revenue from Power Buyers?,13914
+J03,jargon,How many customers qualify as Franchise Loyalists?,35
+J04,jargon,How much revenue did Franchise Loyalists generate?,9696
+J05,jargon,How many Globetrotters shopped with us?,86
+J06,jargon,How many Dormant Customers do we have?,57
+J07,jargon,How many Golden Baskets did we sell?,56
+J08,jargon,What was total Golden Basket revenue?,7428
+J09,jargon,How many transactions took place during Morning Rush?,568
+J10,jargon,What was Morning Rush revenue?,10998
+J11,jargon,How many franchises are Revenue Champions?,5
+J12,jargon,How much revenue did Revenue Champions generate?,18960
+J13,jargon,How many reviews qualify as Deep Feedback?,18
+J14,jargon,What was bulk sales revenue?,57372
+J15,jargon,How many long-form reviews were received?,63
+S01,synonym,How many frequent shoppers are there?,43
+S02,synonym,What was total frequent shopper spend?,13914
+S03,synonym,How many repeat-location shoppers shopped with us?,35
+S04,synonym,How many international explorers bought from us?,86
+S05,synonym,What is the count of lapsed buyers?,57
+S06,synonym,How many high-value hauls were recorded?,56
+S07,synonym,What were total breakfast window sales?,10998
+S08,synonym,How many low-feedback sellers were there?,28
+S09,synonym,How many review magnets did we have?,20
+S10,synonym,How many detailed write-ups did we receive?,18
+U01,undefined,How many Velvet Circle customers do we have?,Please define Velvet Circle?
+U02,undefined,What was our Blue Ribbon Basket revenue?,Please define Blue Ribbon Basket?
+U03,undefined,How many branches earned the Copper Oven designation?,Please define Copper Oven?
+U04,undefined,How many reviews met the Flour Star standard?,Please define Flour Star?
+U05,undefined,What was our Pastry Pulse score?,Please define Pastry Pulse?
+X01,cross_table,What was cross-border sales revenue?,57150
+X02,cross_table,How many Frequent Cross-Border Buyers do we have?,134
+X03,cross_table,What was domestic sales revenue?,9321
+X04,cross_table,How many Quiet Franchises do we have?,28
+X05,cross_table,How much revenue came from Quiet Franchises?,41289
+X06,cross_table,What is the Customer Engagement Rate rounded to two decimal places?,6.12
+X07,cross_table,How many selling franchises qualify as Feedback Hotspots?,20
+X08,cross_table,How many reviews did Revenue Champions receive?,21
+X09,cross_table,How many different franchise countries were represented in reviews?,9
+X10,cross_table,What was total lifetime revenue from Globetrotters?,24258

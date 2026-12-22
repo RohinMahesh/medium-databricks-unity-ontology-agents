@@ -1,0 +1,9 @@
+scratch/
+reports/
+.env
+**__pycache__**
+
+# Python build artifacts
+*.egg-info/
+/build/
+/dist/

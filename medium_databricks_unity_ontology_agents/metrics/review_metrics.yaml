@@ -1,0 +1,34 @@
+version: 1.1
+comment: Bakehouse customer feedback at review grain. Each source row is one review.
+source: |
+  SELECT r.franchiseID, r.review_date, f.country AS franchise_country,
+         LENGTH(TRIM(r.review)) AS review_length
+  FROM {namespace}.reviews AS r
+  LEFT JOIN {namespace}.franchises AS f ON r.franchiseID = f.franchiseID
+dimensions:
+  - name: review_day
+    expr: CAST(review_date AS DATE)
+  - name: franchise_country
+    expr: franchise_country
+measures:
+  - name: review_count
+    expr: COUNT(*)
+    comment: Number of reviews. Each source row counts once.
+  - name: reviewed_franchises
+    expr: COUNT(DISTINCT franchiseID)
+    comment: Number of distinct franchises that received at least one review.
+  - name: reviewed_countries
+    expr: COUNT(DISTINCT franchise_country)
+    comment: Number of distinct franchise countries that received at least one review.
+  - name: written_reviews
+    expr: COUNT(CASE WHEN review_length > 0 THEN 1 END)
+    comment: Reviews with nonempty text after trimming spaces.
+  - name: long_form_reviews
+    expr: COUNT(CASE WHEN review_length >= 700 THEN 1 END)
+    comment: Long-form reviews contain at least 700 characters after trimming spaces.
+  - name: franchises_with_long_form_reviews
+    expr: COUNT(DISTINCT CASE WHEN review_length >= 700 THEN franchiseID END)
+  - name: deep_feedback
+    expr: COUNT(CASE WHEN review_length >= 1000 THEN 1 END)
+    comment: Deep Feedback requires at least 1000 characters after trimming spaces.
+    synonyms: [detailed write-ups]
