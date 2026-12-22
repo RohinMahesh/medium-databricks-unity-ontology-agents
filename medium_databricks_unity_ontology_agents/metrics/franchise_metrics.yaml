@@ -1,0 +1,53 @@
+version: 1.1
+comment: One row per selling franchise with a known ID. Reviews are aggregated before matching to sales.
+source: |
+  WITH sellers AS (
+    SELECT franchiseID, COUNT(DISTINCT transactionID) AS orders_sold,
+           SUM(totalPrice) AS revenue
+    FROM {namespace}.transactions
+    WHERE franchiseID IS NOT NULL
+    GROUP BY franchiseID
+  ), monthly AS (
+    SELECT franchiseID, YEAR(review_date) AS yr, MONTH(review_date) AS mo,
+           COUNT(*) AS n
+    FROM {namespace}.reviews
+    GROUP BY franchiseID, YEAR(review_date), MONTH(review_date)
+  ), feedback AS (
+    SELECT franchiseID, SUM(n) AS review_total,
+           MAX(CASE WHEN yr IS NOT NULL THEN n ELSE 0 END) AS peak
+    FROM monthly GROUP BY franchiseID
+  )
+  SELECT s.*, COALESCE(f.review_total, 0) AS reviews_received,
+         COALESCE(f.peak, 0) AS peak_reviews,
+         ROW_NUMBER() OVER (ORDER BY s.revenue DESC, s.franchiseID) AS position_by_sales,
+         COUNT(*) OVER () AS seller_count
+  FROM sellers s LEFT JOIN feedback f ON s.franchiseID = f.franchiseID
+dimensions:
+  - name: location_id
+    expr: franchiseID
+measures:
+  - name: revenue_champions
+    expr: COUNT(CASE WHEN position_by_sales <= CEIL(seller_count / 10.0) THEN 1 END)
+    comment: Highest revenue decile of selling franchises, rounded up, breaking ties by lowest franchise ID.
+    synonyms: [top decile stores]
+  - name: champion_revenue
+    expr: SUM(CASE WHEN position_by_sales <= CEIL(seller_count / 10.0) THEN revenue ELSE 0 END)
+    comment: All sales from Revenue Champions.
+  - name: champion_reviews
+    expr: SUM(CASE WHEN position_by_sales <= CEIL(seller_count / 10.0) THEN reviews_received ELSE 0 END)
+    comment: All reviews received by Revenue Champions.
+  - name: quiet_franchises
+    expr: COUNT(CASE WHEN peak_reviews <= 3 THEN 1 END)
+    comment: Selling franchises with at most three reviews in their busiest calendar month, including those with no reviews.
+    synonyms: [low-feedback sellers]
+  - name: quiet_franchise_revenue
+    expr: SUM(CASE WHEN peak_reviews <= 3 THEN revenue ELSE 0 END)
+    comment: Lifetime sales from Quiet Franchises.
+  - name: feedback_hotspots
+    expr: COUNT(CASE WHEN peak_reviews >= 6 THEN 1 END)
+    comment: Selling franchises reaching six reviews in at least one calendar month, counted once.
+    synonyms: [review magnets]
+  - name: customer_engagement_rate
+    expr: ROUND(100.0 * SUM(reviews_received) / NULLIF(SUM(orders_sold), 0), 2)
+    comment: Reviews per 100 transactions across selling franchises, weighted by transaction count.
+    synonyms: [reviews per hundred sales]
