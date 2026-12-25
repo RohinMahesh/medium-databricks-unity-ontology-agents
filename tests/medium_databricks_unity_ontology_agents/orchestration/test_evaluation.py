@@ -13,9 +13,20 @@ from databricks.sdk.service.dashboards import (
 from databricks.sdk.service.sql import ResultData, ResultManifest, StatementResponse
 
 from medium_databricks_unity_ontology_agents.orchestration.evaluation import (
+    BenchmarkCase,
     GenieEvaluation,
 )
 from medium_databricks_unity_ontology_agents.utils.constants import DATABRICKS_TIMEOUT
+
+
+@pytest.fixture
+def evaluation(ws_client):
+    return GenieEvaluation(ws_client=ws_client, raw_id="a", metric_id="b")
+
+
+@pytest.fixture
+def case():
+    return BenchmarkCase(case_id="C01", category="control", expected=Decimal(1))
 
 
 @pytest.mark.parametrize(
@@ -92,24 +103,32 @@ def test_ask(ws_client, count, rows, truncated, status):
 
 
 @pytest.mark.parametrize(
-    "first,status,accuracy,consistent",
+    "cases,first,status,accuracy,consistent",
     [
-        ({"value": "1.00"}, "correct", 1, 1),
-        ({"value": "2"}, "incorrect", 0.5, 0),
-        ({"value": None}, "non_numeric", 0.5, 0),
-        ({"status": "no_query"}, "no_query", 0.5, 0),
-        (OperationFailed("failed"), "error", 0.5, 0),
-        (TimeoutError(), "error", 0.5, 0),
+        ({"question": Decimal(1)}, {"value": "1.00"}, "correct", 1, 1),
+        ({"question": Decimal(1)}, {"value": "2"}, "incorrect", 0.5, 0),
+        ({"question": Decimal(1)}, {"value": None}, "non_numeric", 0.5, 0),
+        ({"question": Decimal(1)}, {"status": "no_query"}, "no_query", 0.5, 0),
+        ({"question": Decimal(1)}, OperationFailed("failed"), "error", 0.5, 0),
+        ({"question": Decimal(1)}, TimeoutError(), "error", 0.5, 0),
+        ({}, None, None, None, None),
     ],
 )
-def test_run(ws_client, first, status, accuracy, consistent):
+def test_run(ws_client, cases, first, status, accuracy, consistent):
     evaluation = GenieEvaluation(
         ws_client=ws_client, raw_id="a", metric_id="b", repetitions=2
     )
     evaluation._ask = Mock(
         side_effect=[first, {"value": "2"}, {"value": "2"}, {"value": "1"}]
     )
-    report = evaluation.run(cases={"question": Decimal(1)})
+    if not cases:
+        with pytest.raises(ValueError, match="at least one"):
+            evaluation.run(cases=cases)
+        evaluation._ask.assert_not_called()
+        return
+
+    report = evaluation.run(cases=cases)
+
     assert evaluation._ask.call_args_list == [
         call(agent_id=agent, question="question") for agent in "abba"
     ]
@@ -156,3 +175,272 @@ def test_run(ws_client, first, status, accuracy, consistent):
 def test_score(ws_client, response, expected, outcome):
     evaluation = GenieEvaluation(ws_client=ws_client, raw_id="a", metric_id="b")
     assert evaluation._score(response=response, expected=expected) == outcome
+
+
+def test_agents(evaluation):
+    assert evaluation.agents == {"raw": "a", "metric": "b"}
+
+
+@pytest.mark.parametrize(
+    "repetitions, cases, expected",
+    [
+        (
+            1,
+            {"first": Decimal(5)},
+            [
+                ("raw", 0, "first", "1", "numeric"),
+                ("metric", 0, "first", "1", "numeric"),
+            ],
+        ),
+        (
+            2,
+            {"first": Decimal(5), "second": Decimal(6)},
+            [
+                ("raw", 0, "first", "1", "numeric"),
+                ("metric", 0, "first", "1", "numeric"),
+                ("metric", 1, "first", "1", "numeric"),
+                ("raw", 1, "first", "1", "numeric"),
+                ("metric", 0, "second", "2", "numeric"),
+                ("raw", 0, "second", "2", "numeric"),
+                ("raw", 1, "second", "2", "numeric"),
+                ("metric", 1, "second", "2", "numeric"),
+            ],
+        ),
+        (
+            1,
+            {
+                "first": BenchmarkCase(
+                    case_id="C01", category="control", expected=Decimal(1)
+                )
+            },
+            [
+                ("raw", 0, "first", "C01", "control"),
+                ("metric", 0, "first", "C01", "control"),
+            ],
+        ),
+    ],
+)
+def test_plan(evaluation, repetitions, cases, expected):
+    evaluation.repetitions = repetitions
+
+    plan = list(evaluation._plan(cases))
+
+    assert [
+        (label, trial, question, item.case_id, item.category)
+        for label, trial, question, item in plan
+    ] == expected
+
+
+@pytest.mark.parametrize(
+    "outcome, status",
+    [
+        ({"value": "1"}, "correct"),
+        ({"value": "2"}, "incorrect"),
+        (OperationFailed("failed"), "error"),
+        (TimeoutError(), "error"),
+    ],
+)
+def test_attempt(evaluation, case, outcome, status):
+    evaluation._ask = Mock(side_effect=[outcome])
+
+    row = evaluation._attempt(label="metric", trial=1, question="q", case=case)
+
+    evaluation._ask.assert_called_once_with(agent_id="b", question="q")
+    assert row["agent"] == "metric"
+    assert row["trial"] == 2
+    assert row["case_id"] == "C01"
+    assert row["category"] == "control"
+    assert row["expected"] == "1"
+    assert row["status"] == status
+    assert row["seconds"] >= 0
+    assert ("error" in row) == (status == "error")
+
+
+@pytest.mark.parametrize(
+    "repetitions, attempts, expected",
+    [
+        (
+            1,
+            [
+                {
+                    "question": "q",
+                    "category": "numeric",
+                    "status": "correct",
+                    "value": "1",
+                }
+            ],
+            None,
+        ),
+        (
+            2,
+            [
+                {
+                    "question": "q",
+                    "category": "undefined",
+                    "status": "correct",
+                    "value": "1",
+                }
+            ]
+            * 2,
+            None,
+        ),
+        (
+            2,
+            [
+                {
+                    "question": "q",
+                    "category": "numeric",
+                    "status": "correct",
+                    "value": "1",
+                }
+            ]
+            * 2,
+            1,
+        ),
+        (
+            2,
+            [
+                {
+                    "question": "q",
+                    "category": "numeric",
+                    "status": "correct",
+                    "value": "1",
+                },
+                {
+                    "question": "q",
+                    "category": "numeric",
+                    "status": "incorrect",
+                    "value": "2",
+                },
+            ],
+            0,
+        ),
+        (
+            2,
+            [
+                {
+                    "question": "q",
+                    "category": "numeric",
+                    "status": "correct",
+                    "value": "1",
+                },
+                {"question": "q", "category": "numeric", "status": "error"},
+            ],
+            0,
+        ),
+        (
+            2,
+            [
+                {
+                    "question": "a",
+                    "category": "numeric",
+                    "status": "correct",
+                    "value": "1",
+                },
+                {
+                    "question": "a",
+                    "category": "numeric",
+                    "status": "correct",
+                    "value": "1",
+                },
+                {
+                    "question": "b",
+                    "category": "numeric",
+                    "status": "correct",
+                    "value": "1",
+                },
+                {
+                    "question": "b",
+                    "category": "numeric",
+                    "status": "incorrect",
+                    "value": "2",
+                },
+            ],
+            0.5,
+        ),
+    ],
+)
+def test_consistency(evaluation, repetitions, attempts, expected):
+    evaluation.repetitions = repetitions
+    assert evaluation._consistency(attempts) == expected
+
+
+@pytest.mark.parametrize(
+    "attempts, expected",
+    [
+        (
+            [
+                {
+                    "question": "a",
+                    "category": "control",
+                    "status": "correct",
+                    "seconds": 2,
+                },
+                {
+                    "question": "b",
+                    "category": "control",
+                    "status": "incorrect",
+                    "seconds": 4,
+                },
+                {
+                    "question": "c",
+                    "category": "undefined",
+                    "status": "correct",
+                    "seconds": 6,
+                },
+                {
+                    "question": "d",
+                    "category": "undefined",
+                    "status": "error",
+                    "seconds": 100,
+                },
+                {
+                    "question": "e",
+                    "category": "control",
+                    "status": "result_unavailable",
+                    "seconds": 8,
+                },
+            ],
+            {
+                "attempts": 5,
+                "correct": 2,
+                "accuracy": 0.4,
+                "value_accuracy": pytest.approx(1 / 3),
+                "mean_latency_seconds": 5,
+                "errors": 2,
+                "consistency": None,
+                "by_category": {
+                    "control": {
+                        "attempts": 3,
+                        "correct": 1,
+                        "accuracy": pytest.approx(1 / 3),
+                    },
+                    "undefined": {"attempts": 2, "correct": 1, "accuracy": 0.5},
+                },
+            },
+        ),
+        (
+            [
+                {
+                    "question": "a",
+                    "category": "undefined",
+                    "status": "error",
+                    "seconds": 1,
+                }
+            ],
+            {
+                "attempts": 1,
+                "correct": 0,
+                "accuracy": 0,
+                "value_accuracy": None,
+                "mean_latency_seconds": None,
+                "errors": 1,
+            },
+        ),
+    ],
+)
+def test_summarize(evaluation, attempts, expected):
+    summary = evaluation._summarize(attempts)
+
+    for key, value in expected.items():
+        assert summary[key] == value

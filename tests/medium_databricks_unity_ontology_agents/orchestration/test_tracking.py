@@ -4,9 +4,7 @@ from unittest.mock import Mock
 import pytest
 
 from medium_databricks_unity_ontology_agents.orchestration import tracking
-from medium_databricks_unity_ontology_agents.orchestration.tracking import (
-    MlflowTracker,
-)
+from medium_databricks_unity_ontology_agents.orchestration.tracking import MlflowTracker
 from medium_databricks_unity_ontology_agents.utils.constants import (
     MLFLOW_EXPERIMENT_NAME,
 )

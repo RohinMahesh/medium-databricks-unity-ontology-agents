@@ -11,9 +11,7 @@ from medium_databricks_unity_ontology_agents.orchestration.evaluation import (
     EvaluationReport,
     GenieEvaluation,
 )
-from medium_databricks_unity_ontology_agents.orchestration.tracking import (
-    MlflowTracker,
-)
+from medium_databricks_unity_ontology_agents.orchestration.tracking import MlflowTracker
 from medium_databricks_unity_ontology_agents.specs.agents import GenieAgentSpec
 from medium_databricks_unity_ontology_agents.utils.file_paths import (
     BENCHMARK_CASES,
@@ -69,7 +67,10 @@ class GenieBenchmark:
                 data = json.load(stream, parse_float=Decimal)
                 if not isinstance(data, dict):
                     raise ValueError("Expected a JSON question-to-answer mapping")
-                rows = [{"question": q, "expected": v} for q, v in data.items()]
+                rows = [
+                    {"question": _question, "expected": _value}
+                    for _question, _value in data.items()
+                ]
             else:
                 reader = csv.DictReader(stream)
                 if not {"question", "expected"}.issubset(reader.fieldnames or []):
@@ -83,16 +84,19 @@ class GenieBenchmark:
         ids: set[str] = set()
 
         for index, row in enumerate(rows, 1):
+            # Default the ID to the row number and the category to numeric when the columns are absent
             _question = (row["question"] or "").strip()
             _case_id = (row.get("case_id") or str(index)).strip()
             _category = (row.get("category") or "numeric").strip()
 
+            # Reject blank or repeated questions and IDs so every case is scored once
             if not _question or _question in cases or not _case_id or _case_id in ids:
                 raise ValueError(f"Missing or duplicate question or ID: {_case_id}")
 
             ids.add(_case_id)
             answer = row["expected"]
 
+            # Undefined terms expect the exact clarification request "Please define <term>?"
             if _category == "undefined":
                 if (
                     not answer
@@ -102,6 +106,7 @@ class GenieBenchmark:
                     raise ValueError(f"Expected clarification question for {_case_id}")
                 value = answer
             else:
+                # Every other category expects a finite number, parsed as a Decimal for exact comparison
                 try:
                     value = Decimal(str(answer))
                 except InvalidOperation as exc:
@@ -110,9 +115,13 @@ class GenieBenchmark:
                     ) from exc
                 if not value.is_finite():
                     raise ValueError(f"Invalid reference answer for {_question}")
+
+            # Key each case by its question text, which is what gets sent to Genie
             cases[_question] = BenchmarkCase(
                 case_id=_case_id, category=_category, expected=value
             )
+
+        # An answer key with no rows would produce an empty comparison
         if not cases:
             raise ValueError(
                 "Empty benchmark. Check source rows and dimension key uniqueness."

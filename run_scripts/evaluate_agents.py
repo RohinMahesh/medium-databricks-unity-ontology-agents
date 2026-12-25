@@ -5,9 +5,7 @@ from pathlib import Path
 from medium_databricks_unity_ontology_agents.orchestration.benchmark import (
     GenieBenchmark,
 )
-from medium_databricks_unity_ontology_agents.orchestration.tracking import (
-    MlflowTracker,
-)
+from medium_databricks_unity_ontology_agents.orchestration.tracking import MlflowTracker
 from medium_databricks_unity_ontology_agents.utils.helpers import create_logger
 from run_scripts.create_agents import build_agent_specs
 

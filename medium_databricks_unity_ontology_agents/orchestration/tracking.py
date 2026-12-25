@@ -101,7 +101,11 @@ class MlflowTracker:
                     "metric_sources": ",".join(report["sources"]["metric"]),
                     "questions": sum(report["category_counts"].values()),
                     "repetitions": len(
-                        {r["trial"] for r in report["results"] if "trial" in r}
+                        {
+                            _result["trial"]
+                            for _result in report["results"]
+                            if "trial" in _result
+                        }
                     ),
                 }
             )
