@@ -1,0 +1,27 @@
+version: 1.1
+comment: One basket per non-null transaction ID across all its sales lines.
+source: |
+  SELECT transactionID, SUM(quantity) AS units, SUM(totalPrice) AS amount,
+         MIN(dateTime) AS opened_at
+  FROM {namespace}.transactions
+  WHERE transactionID IS NOT NULL
+  GROUP BY transactionID
+dimensions:
+  - name: basket_day
+    expr: CAST(opened_at AS DATE)
+measures:
+  - name: golden_baskets
+    expr: COUNT(CASE WHEN units >= 8 AND amount > 100 THEN 1 END)
+    comment: Golden Baskets contain at least eight units and exceed 100 in stored price units.
+    synonyms: [high-value hauls]
+  - name: golden_basket_revenue
+    expr: COALESCE(SUM(CASE WHEN units >= 8 AND amount > 100 THEN amount END), 0)
+    comment: Revenue from qualifying Golden Baskets.
+  - name: morning_rush_transactions
+    expr: COUNT(CASE WHEN HOUR(opened_at) BETWEEN 6 AND 9 THEN 1 END)
+    comment: Morning Rush runs from 06:00 inclusive to 10:00 exclusive in warehouse session time.
+    synonyms: [breakfast window purchases]
+  - name: morning_rush_revenue
+    expr: COALESCE(SUM(CASE WHEN HOUR(opened_at) BETWEEN 6 AND 9 THEN amount END), 0)
+    comment: Entire basket revenue for transactions starting in the Morning Rush.
+    synonyms: [breakfast window sales]

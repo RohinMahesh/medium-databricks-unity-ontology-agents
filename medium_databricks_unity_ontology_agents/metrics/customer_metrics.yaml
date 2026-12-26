@@ -1,0 +1,63 @@
+version: 1.1
+comment: One row per identified buyer, classified over the entire sales history.
+source: |
+  WITH location_visits AS (
+    SELECT customerID, franchiseID, COUNT(DISTINCT transactionID) AS visits
+    FROM {namespace}.transactions
+    WHERE customerID IS NOT NULL AND franchiseID IS NOT NULL
+    GROUP BY customerID, franchiseID
+  ), favorites AS (
+    SELECT customerID, MAX(visits) AS max_visits
+    FROM location_visits GROUP BY customerID
+  )
+  SELECT b.*, favorites.max_visits, DATEDIFF(snapshot_day, last_day_seen) AS inactive_days
+  FROM (
+    SELECT t.customerID, COUNT(DISTINCT t.transactionID) AS purchases,
+           COUNT(DISTINCT CASE
+             WHEN NULLIF(LOWER(TRIM(c.country)), '') <> NULLIF(LOWER(TRIM(f.country)), '')
+             THEN t.transactionID END) AS cross_border_visits,
+           COUNT(DISTINCT NULLIF(LOWER(TRIM(f.country)), '')) AS countries,
+           SUM(t.totalPrice) AS spend, MAX(CAST(t.dateTime AS DATE)) AS last_day_seen
+    FROM {namespace}.transactions t
+    LEFT JOIN {namespace}.franchises f ON f.franchiseID = t.franchiseID
+    LEFT JOIN {namespace}.customers c ON c.customerID = t.customerID
+    WHERE t.customerID IS NOT NULL
+    GROUP BY t.customerID
+  ) b
+  LEFT JOIN favorites ON favorites.customerID = b.customerID
+  CROSS JOIN (SELECT MAX(CAST(dateTime AS DATE)) AS snapshot_day FROM {namespace}.transactions) snapshot
+dimensions:
+  - name: last_purchase_date
+    expr: last_day_seen
+measures:
+  - name: power_buyers
+    expr: COUNT(CASE WHEN purchases >= 15 THEN 1 END)
+    comment: Power Buyers have at least fifteen distinct lifetime transactions.
+    synonyms: [frequent shoppers]
+  - name: power_buyer_revenue
+    expr: COALESCE(SUM(CASE WHEN purchases >= 15 THEN spend END), 0)
+    comment: Lifetime sales to Power Buyers, including purchases before qualification.
+    synonyms: [frequent shopper spend]
+  - name: franchise_loyalists
+    expr: COUNT(CASE WHEN max_visits >= 3 THEN 1 END)
+    comment: At least three distinct transactions at one known franchise. Purchases elsewhere are allowed.
+    synonyms: [repeat-location shoppers]
+  - name: franchise_loyalist_revenue
+    expr: COALESCE(SUM(CASE WHEN max_visits >= 3 THEN spend END), 0)
+    comment: Lifetime revenue from Franchise Loyalists.
+    synonyms: [repeat-location shopper spend]
+  - name: globetrotters
+    expr: COUNT(CASE WHEN countries >= 5 THEN 1 END)
+    comment: Globetrotters bought in at least five different known franchise countries.
+    synonyms: [international explorers]
+  - name: globetrotter_revenue
+    expr: COALESCE(SUM(CASE WHEN countries >= 5 THEN spend END), 0)
+    comment: Lifetime spend of Globetrotters across all locations.
+  - name: dormant_customers
+    expr: COUNT(CASE WHEN inactive_days >= 3 THEN 1 END)
+    comment: Last purchase at least 3 calendar days before the latest sale in the dataset.
+    synonyms: [lapsed buyers]
+  - name: frequent_cross_border_buyers
+    expr: COUNT(CASE WHEN cross_border_visits >= 10 THEN 1 END)
+    comment: At least ten distinct purchases where the known buyer and franchise countries differ.
+    synonyms: [frequent international buyers]
