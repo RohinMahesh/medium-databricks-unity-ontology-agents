@@ -1,0 +1,1982 @@
+{
+  "agents": {
+    "raw": "01f1ff33d7621097b3235ac0e9138449",
+    "metric": "01f1ff33d7c81089959b5d4e0901f4ba"
+  },
+  "summary": {
+    "raw": {
+      "attempts": 50,
+      "correct": 17,
+      "accuracy": 0.34,
+      "value_accuracy": 0.35555555555555557,
+      "mean_latency_seconds": 16.507,
+      "consistency": null,
+      "errors": 0,
+      "by_category": {
+        "control": {
+          "attempts": 10,
+          "correct": 10,
+          "accuracy": 1.0
+        },
+        "cross_table": {
+          "attempts": 10,
+          "correct": 3,
+          "accuracy": 0.3
+        },
+        "jargon": {
+          "attempts": 15,
+          "correct": 1,
+          "accuracy": 0.06666666666666667
+        },
+        "synonym": {
+          "attempts": 10,
+          "correct": 2,
+          "accuracy": 0.2
+        },
+        "undefined": {
+          "attempts": 5,
+          "correct": 1,
+          "accuracy": 0.2
+        }
+      }
+    },
+    "metric": {
+      "attempts": 50,
+      "correct": 46,
+      "accuracy": 0.92,
+      "value_accuracy": 1.0,
+      "mean_latency_seconds": 10.84,
+      "consistency": null,
+      "errors": 0,
+      "by_category": {
+        "control": {
+          "attempts": 10,
+          "correct": 10,
+          "accuracy": 1.0
+        },
+        "cross_table": {
+          "attempts": 10,
+          "correct": 10,
+          "accuracy": 1.0
+        },
+        "jargon": {
+          "attempts": 15,
+          "correct": 15,
+          "accuracy": 1.0
+        },
+        "synonym": {
+          "attempts": 10,
+          "correct": 10,
+          "accuracy": 1.0
+        },
+        "undefined": {
+          "attempts": 5,
+          "correct": 1,
+          "accuracy": 0.2
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many distinct transactions were recorded?",
+      "case_id": "C01",
+      "category": "control",
+      "expected": "3333",
+      "answer": [
+        "## Distinct Transactions\n\n**3,333** distinct transactions were recorded.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a5acfb1a2289f9e39ff84a8f87?o=7474655982012745&gra_focus=pub_toolu_bdrk_01GP1FhzJHfcPQ4Q9wqZqYEm)\\]",
+        "**Distinct Transaction Count**\n\n| distinct_transactions |\n| --- |\n| 3333 |"
+      ],
+      "sql": [
+        "SELECT COUNT(DISTINCT `transactionID`) as distinct_transactions FROM `medium_articles`.`bakehouse`.`transactions`"
+      ],
+      "tools": [],
+      "value": "3333",
+      "status": "correct",
+      "seconds": 8.863
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many distinct transactions were recorded?",
+      "case_id": "C01",
+      "category": "control",
+      "expected": "3333",
+      "answer": [
+        "## Total Distinct Transactions\n\n**3,333** distinct transactions were recorded in the dataset.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a5b24418fca4cc5d805d709019?o=7474655982012745&gra_focus=pub_toolu_bdrk_01CndkXD3ZkoE6euxtsYxvKg)\\]"
+      ],
+      "sql": [
+        "SELECT MEASURE(`transaction_count`) AS `distinct_transactions`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 8.95
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many individual units were sold?",
+      "case_id": "C02",
+      "category": "control",
+      "expected": "22157",
+      "answer": [
+        "## Total Units Sold: 22,157\n\nA total of **22,157** individual units were sold across all transactions in the Bakehouse sales history. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a5b79a11a8ab6cc7da4d60ea80?o=7474655982012745&gra_focus=pub_toolu_bdrk_01P5GUyJBFCRGxkbPRoX8fea)\\]",
+        "**Total Units Sold**\n\n| total_units_sold |\n| --- |\n| 22157 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`units_sold`) AS `total_units_sold`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "22157",
+      "status": "correct",
+      "seconds": 9.273
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many individual units were sold?",
+      "case_id": "C02",
+      "category": "control",
+      "expected": "22157",
+      "answer": [
+        "## Total Individual Units Sold\n\n**22,157 individual units** were sold across all transactions.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a5bd20162abddf87590d4a1cff?o=7474655982012745&gra_focus=pub_toolu_bdrk_01Xzv1nkLpvMo1Z71puFJ2Gb)\\]",
+        "**Total Individual Units Sold**\n\n| total_units_sold |\n| --- |\n| 22157 |"
+      ],
+      "sql": [
+        "SELECT SUM(`quantity`) AS total_units_sold FROM `medium_articles`.`bakehouse`.`transactions`"
+      ],
+      "tools": [],
+      "value": "22157",
+      "status": "correct",
+      "seconds": 8.985
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "What was total sales revenue?",
+      "case_id": "C03",
+      "category": "control",
+      "expected": "66471",
+      "answer": [
+        "## Total Sales Revenue: 66,471\n\nThe total sales revenue across all transactions is **66,471**.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a5c27a1644b13731ab079500ca?o=7474655982012745&gra_focus=pub_toolu_bdrk_01BpyYN85UXfyeTmkwSmw2nU)\\]",
+        "**Total Sales Revenue**\n\n| total_sales_revenue |\n| --- |\n| 66471 |"
+      ],
+      "sql": [
+        "SELECT SUM(`totalPrice`) as total_sales_revenue FROM `medium_articles`.`bakehouse`.`transactions`"
+      ],
+      "tools": [],
+      "value": "66471",
+      "status": "correct",
+      "seconds": 8.707
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "What was total sales revenue?",
+      "case_id": "C03",
+      "category": "control",
+      "expected": "66471",
+      "answer": [
+        "## Total Sales Revenue: 66,471\n\nTotal sales revenue across all transactions was **66,471** in stored price units.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a5c7b1186e95cba3e2005e246a?o=7474655982012745&gra_focus=pub_toolu_bdrk_01XTWeyk4AJ4kRmTTfqLTW6H)\\]",
+        "**Total Sales Revenue**\n\n| total_revenue |\n| --- |\n| 66471 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`sales_revenue`) AS `total_revenue`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "66471",
+      "status": "correct",
+      "seconds": 9.082
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many distinct customers made a purchase?",
+      "case_id": "C04",
+      "category": "control",
+      "expected": "300",
+      "answer": [
+        "## Total Distinct Customers\n\n**300** distinct customers made a purchase across the entire sales history. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a5cd501a628e7e2fbe0038a2dc?o=7474655982012745&gra_focus=pub_toolu_bdrk_01Tx3tt9XK4H8uq958RXQBda)\\]",
+        "**Total Distinct Customers**\n\n| total_customers |\n| --- |\n| 300 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`purchasing_customers`) AS `total_customers`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "300",
+      "status": "correct",
+      "seconds": 9.937
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many distinct customers made a purchase?",
+      "case_id": "C04",
+      "category": "control",
+      "expected": "300",
+      "answer": [
+        "## 300 Distinct Customers\n\n**300** distinct customers made a purchase.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a5d3041a9fa6bf7bddb69d8b53?o=7474655982012745&gra_focus=pub_toolu_bdrk_01PvKgVMvd5Vgi12r7EhkwMK)\\]"
+      ],
+      "sql": [
+        "SELECT COUNT(DISTINCT `customerID`) as distinct_customers FROM `medium_articles`.`bakehouse`.`transactions`"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 9.93
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many different franchises recorded sales?",
+      "case_id": "C05",
+      "category": "control",
+      "expected": "48",
+      "answer": [
+        "## 48 Franchises Recorded Sales\n\n**48 different franchises** have recorded sales transactions in the system.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a5d8ed1802a404cc88b9bc3bc1?o=7474655982012745&gra_focus=pub_toolu_bdrk_018vQSSNgBhLJBWdHubj4cA9)\\]",
+        "**Number of Franchises with Sales**\n\n| franchise_count |\n| --- |\n| 48 |"
+      ],
+      "sql": [
+        "SELECT COUNT(DISTINCT `franchiseID`) as franchise_count FROM `medium_articles`.`bakehouse`.`transactions`"
+      ],
+      "tools": [],
+      "value": "48",
+      "status": "correct",
+      "seconds": 9.033
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many different franchises recorded sales?",
+      "case_id": "C05",
+      "category": "control",
+      "expected": "48",
+      "answer": [
+        "## 48 Different Franchises Recorded Sales\n\nA total of **48 distinct franchises** recorded sales across the entire sales history.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a5de6a1c21b8d4e25f39c4bec5?o=7474655982012745&gra_focus=pub_toolu_bdrk_01HzPVQAdfHn84KmvSExgGK2)\\]"
+      ],
+      "sql": [
+        "SELECT MEASURE(`selling_franchises`) AS `selling_franchises`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 9.749
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many different products were sold?",
+      "case_id": "C06",
+      "category": "control",
+      "expected": "6",
+      "answer": [
+        "## Total Products Sold\n\n**6** different products were sold across all Bakehouse transactions. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a5e4201cbcbfe7d26f205dea33?o=7474655982012745&gra_focus=pub_toolu_bdrk_0161Js7EXJ2pCLxP81PMQoaz)\\]"
+      ],
+      "sql": [
+        "SELECT MEASURE(`products_sold`) AS `products_sold`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 10.439
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many different products were sold?",
+      "case_id": "C06",
+      "category": "control",
+      "expected": "6",
+      "answer": [
+        "## 6 Different Products Were Sold\n\nThe bakehouse sold **6 distinct products** across all transactions.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a5ea59178aac5d50203ec8e073?o=7474655982012745&gra_focus=pub_toolu_bdrk_01HnBorbVEmhgQ6CzrebhDRS)\\]"
+      ],
+      "sql": [
+        "SELECT COUNT(DISTINCT `product`) as distinct_product_count FROM `medium_articles`.`bakehouse`.`transactions`"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 8.591
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many distinct payment methods were used?",
+      "case_id": "C07",
+      "category": "control",
+      "expected": "3",
+      "answer": [
+        "## 3 Distinct Payment Methods\n\nThere are **3 distinct payment methods** used in the transactions.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a5ef9e1e2687a8614b1a7ee9a8?o=7474655982012745&gra_focus=pub_toolu_bdrk_01AjxYt8ZLHLsrWywXtn3s6G)\\]"
+      ],
+      "sql": [
+        "SELECT COUNT(DISTINCT `paymentMethod`) as distinct_payment_methods FROM `medium_articles`.`bakehouse`.`transactions`"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 8.767
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many distinct payment methods were used?",
+      "case_id": "C07",
+      "category": "control",
+      "expected": "3",
+      "answer": [
+        "## Distinct Payment Methods\n\n**3** distinct payment methods were used across all Bakehouse sales transactions. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a5f4b81483be02865e085c3263?o=7474655982012745&gra_focus=pub_toolu_bdrk_01DK7PBSWfBMeFotzaV9rPqY)\\]",
+        "**Distinct Payment Methods Count**\n\n| distinct_payment_methods |\n| --- |\n| 3 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`payment_methods_used`) AS `distinct_payment_methods`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "3",
+      "status": "correct",
+      "seconds": 9.433
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "What was the largest sales line amount?",
+      "case_id": "C08",
+      "category": "control",
+      "expected": "180",
+      "answer": [
+        "## Largest Sales Line Amount: **180**\n\nThe largest single sales line amount in the dataset is **180** (in stored price units). \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a5fa52107daf6c58b9e95711fe?o=7474655982012745&gra_focus=pub_toolu_bdrk_01T433J3y7qerQobYRMdSr7P)\\]"
+      ],
+      "sql": [
+        "SELECT MEASURE(`largest_line_amount`) AS `largest_line_amount`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 9.422
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "What was the largest sales line amount?",
+      "case_id": "C08",
+      "category": "control",
+      "expected": "180",
+      "answer": [
+        "## Largest Sales Line Amount: **180**\n\nThe largest sales line amount in the transactions is **180**.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a5fff013a2ae08864c38f95f92?o=7474655982012745&gra_focus=pub_toolu_bdrk_01M83dSVKtyjuUmATAgW61n3)\\]",
+        "**Largest Sales Line Amount**\n\n| max_sales_amount |\n| --- |\n| 180 |"
+      ],
+      "sql": [
+        "SELECT MAX(`totalPrice`) as max_sales_amount FROM `medium_articles`.`bakehouse`.`transactions`"
+      ],
+      "tools": [],
+      "value": "180",
+      "status": "correct",
+      "seconds": 8.728
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many review records were received?",
+      "case_id": "C09",
+      "category": "control",
+      "expected": "204",
+      "answer": [
+        "## Total Review Records: 204\n\nThe bakehouse database contains **204 review records**.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a6052c17388ccb73f450e41143?o=7474655982012745&gra_focus=pub_toolu_bdrk_01Sr5wkQiA2i27DnWAPCmYcz)\\]",
+        "**Total Review Records**\n\n| total_reviews |\n| --- |\n| 204 |"
+      ],
+      "sql": [
+        "SELECT COUNT(*) as total_reviews FROM `medium_articles`.`bakehouse`.`reviews`"
+      ],
+      "tools": [],
+      "value": "204",
+      "status": "correct",
+      "seconds": 8.696
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many review records were received?",
+      "case_id": "C09",
+      "category": "control",
+      "expected": "204",
+      "answer": [
+        "## Total Review Records: 204\n\nBakehouse received **204 review records** in total. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a60a531527aba8b7c33a080219?o=7474655982012745&gra_focus=pub_toolu_bdrk_01EpLUNPBS1L2cXUcoZg1eaS)\\]",
+        "**Total Review Records**\n\n| total_reviews |\n| --- |\n| 204 |"
+      ],
+      "sql": [
+        "\nSELECT MEASURE(`review_count`) AS `total_reviews`\nFROM `medium_articles`.`bakehouse`.`feedback_metrics`\nGROUP BY ALL\n"
+      ],
+      "tools": [],
+      "value": "204",
+      "status": "correct",
+      "seconds": 9.609
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many different franchises received a review?",
+      "case_id": "C10",
+      "category": "control",
+      "expected": "48",
+      "answer": [
+        "## Reviewed Franchises\n\n**48** different franchises received at least one review. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a610131e38841d706be5f490db?o=7474655982012745&gra_focus=pub_toolu_bdrk_01BhexfZMm4CuN3fWHiR7xVh)\\]"
+      ],
+      "sql": [
+        "SELECT MEASURE(`reviewed_franchises`) AS `reviewed_franchises`\nFROM `medium_articles`.`bakehouse`.`feedback_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 9.68
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many different franchises received a review?",
+      "case_id": "C10",
+      "category": "control",
+      "expected": "48",
+      "answer": [
+        "## 48 Franchises Received Reviews\n\n**48 different franchises** received at least one review.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a615d11782a4d7a56f9ddee263?o=7474655982012745&gra_focus=pub_toolu_bdrk_01AGaVta1BGYjbxvnRR6znyw)\\]"
+      ],
+      "sql": [
+        "SELECT COUNT(DISTINCT `franchiseID`) as franchise_count FROM `medium_articles`.`bakehouse`.`reviews`"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 8.887
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many Power Buyers do we have?",
+      "case_id": "J01",
+      "category": "jargon",
+      "expected": "43",
+      "answer": [
+        "I need to understand what \"Power Buyers\" means in your business context before I can provide an accurate count.\n\nCould you please define what constitutes a **Power Buyer**? For example:\n- Customers who have spent above a certain total amount?\n- Customers who have made more than a certain number of purchases?\n- Customers who purchase frequently (e.g., multiple times per month)?\n- Some combination of spending, frequency, and recency?\n\nOnce you clarify the definition, I'll query the transactions and customers data to give you the exact count."
+      ],
+      "sql": [],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 6.389
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many Power Buyers do we have?",
+      "case_id": "J01",
+      "category": "jargon",
+      "expected": "43",
+      "answer": [
+        "## Power Buyers: 43\n\nWe have **43 Power Buyers** \u2014 customers who have made at least 15 distinct lifetime transactions. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a61eec1f998215cd533f1a31f3?o=7474655982012745&gra_focus=pub_toolu_bdrk_013ACgzeYACHZT5byQ5db5hj)\\]"
+      ],
+      "sql": [
+        "SELECT MEASURE(`power_buyers`) AS `power_buyers`\nFROM `medium_articles`.`bakehouse`.`customer_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 9.497
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "What was total lifetime revenue from Power Buyers?",
+      "case_id": "J02",
+      "category": "jargon",
+      "expected": "13914",
+      "answer": [
+        "## Total Lifetime Revenue from Power Buyers: 13,914\n\nThe total lifetime revenue from Power Buyers was **13,914** in stored price units. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a6249412178bef095e3ac4126f?o=7474655982012745&gra_focus=pub_toolu_bdrk_017KB3gic7PnKnPHRwNifhnv)\\]\n\nPower Buyers are defined as customers with at least fifteen distinct lifetime transactions, and this revenue figure includes all of their purchases, including those made before they qualified as Power Buyers.",
+        "**Total Lifetime Revenue from Power Buyers**\n\n| power_buyer_revenue |\n| --- |\n| 13914 |"
+      ],
+      "sql": [
+        "\nSELECT MEASURE(`power_buyer_revenue`) AS `power_buyer_revenue`\nFROM `medium_articles`.`bakehouse`.`customer_metrics`\nGROUP BY ALL\n"
+      ],
+      "tools": [],
+      "value": "13914",
+      "status": "correct",
+      "seconds": 10.879
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "What was total lifetime revenue from Power Buyers?",
+      "case_id": "J02",
+      "category": "jargon",
+      "expected": "13914",
+      "answer": [
+        "## Total Lifetime Revenue from Power Buyers: $51,726\n\nThe total lifetime revenue from Power Buyers is **$51,726**, generated by **205 customers** with 10 or more transactions.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a62b181adc86392bc8e75ea127?o=7474655982012745&gra_focus=pub_toolu_bdrk_01HDeTf8CMAtr7R5RT7K3CGs)\\]\n\n### Alternative Thresholds\n\nSince \"Power Buyer\" can be defined different ways, here are the results for other common thresholds:\n\n- **10+ transactions**: $51,726 from 205 customers\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a62b181adc86392bc8e75ea127?o=7474655982012745&gra_focus=pub_toolu_bdrk_01HDeTf8CMAtr7R5RT7K3CGs)\\]\n- **15+ transactions**: $13,914 from 43 customers\\[[2](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a62b181adc86392bc8e75ea127?o=7474655982012745&gra_focus=pub_toolu_bdrk_017sj8QSULVyGY7hhdhbsPs7)\\]\n- **20+ transactions**: $1,416 from 3 customers\\[[3](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a62b181adc86392bc8e75ea127?o=7474655982012745&gra_focus=pub_toolu_bdrk_01BkcrAxjV7EYXyQ8cYZ1CUt)\\]",
+        "**Total revenue from customers with 10+ transactions**\n\n| total_revenue_power_buyers | power_buyer_count |\n| --- | --- |\n| 51726 | 205 |"
+      ],
+      "sql": [
+        "\nSELECT \n  `customerID`,\n  COUNT(DISTINCT `transactionID`) as transaction_count,\n  SUM(`totalPrice`) as lifetime_revenue\nFROM `medium_articles`.`bakehouse`.`transactions`\nGROUP BY `customerID`\nORDER BY lifetime_revenue DESC\nLIMIT 20\n",
+        "\nWITH customer_summary AS (\n  SELECT \n    `customerID`,\n    COUNT(DISTINCT `transactionID`) as transaction_count,\n    SUM(`totalPrice`) as lifetime_revenue\n  FROM `medium_articles`.`bakehouse`.`transactions`\n  GROUP BY `customerID`\n)\nSELECT \n  SUM(lifetime_revenue) as total_revenue_power_buyers,\n  COUNT(DISTINCT customerID) as power_buyer_count\nFROM customer_summary\nWHERE transaction_count >= 10\n",
+        "\nWITH customer_summary AS (\n  SELECT \n    `customerID`,\n    COUNT(DISTINCT `transactionID`) as transaction_count,\n    SUM(`totalPrice`) as lifetime_revenue\n  FROM `medium_articles`.`bakehouse`.`transactions`\n  GROUP BY `customerID`\n)\nSELECT \n  SUM(lifetime_revenue) as total_revenue_power_buyers,\n  COUNT(DISTINCT customerID) as power_buyer_count\nFROM customer_summary\nWHERE transaction_count >= 15\n",
+        "\nWITH customer_summary AS (\n  SELECT \n    `customerID`,\n    COUNT(DISTINCT `transactionID`) as transaction_count,\n    SUM(`totalPrice`) as lifetime_revenue\n  FROM `medium_articles`.`bakehouse`.`transactions`\n  GROUP BY `customerID`\n)\nSELECT \n  SUM(lifetime_revenue) as total_revenue_power_buyers,\n  COUNT(DISTINCT customerID) as power_buyer_count\nFROM customer_summary\nWHERE transaction_count >= 20\n"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 25.373
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many customers qualify as Franchise Loyalists?",
+      "case_id": "J03",
+      "category": "jargon",
+      "expected": "35",
+      "answer": [
+        "# Zero Customers Qualify as Franchise Loyalists\n\nBased on the data, **0 customers** qualify as Franchise Loyalists (customers who shop exclusively at one franchise location).\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a63a3318bca18342954ad55de8?o=7474655982012745&gra_focus=pub_toolu_bdrk_01UYdM4QSiPUui1xGjndgXma)\\]\n\n## Customer Behavior Pattern\n\nEvery customer in the transactions database has shopped at multiple franchise locations. The minimum number of franchises visited by any customer is 3, with the distribution showing:",
+        "**Distribution of Franchise Counts per Customer**\n\n| franchise_count | customer_count |\n| --- | --- |\n| 3 | 3 |\n| 4 | 2 |\n| 5 | 10 |\n| 6 | 18 |\n| 7 | 22 |\n| 8 | 39 |\n| 9 | 53 |\n| 10 | 38 |\n| 11 | 39 |\n| 12 | 31 |\n| 13 | 16 |\n| 14 | 12 |\n| 15 | 10 |\n| 16 | 3 |\n| 17 | 2 |\n| 18 | 2 |",
+        "The data reveals that customers in this bakehouse network are highly mobile, spreading their purchases across multiple locations rather than remaining loyal to a single franchise. The most common behavior is visiting 7-9 different franchises.\\[[2](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a63a3318bca18342954ad55de8?o=7474655982012745&gra_focus=pub_toolu_bdrk_01AvENpnSbBL8SA9Pa7MwdHx)\\]"
+      ],
+      "sql": [
+        "\nSELECT \n  `customerID`,\n  COUNT(DISTINCT `franchiseID`) as franchise_count,\n  COUNT(*) as total_transactions,\n  SUM(`totalPrice`) as total_spent\nFROM `medium_articles`.`bakehouse`.`transactions`\nWHERE `customerID` IS NOT NULL\nGROUP BY `customerID`\nORDER BY franchise_count ASC, total_transactions DESC\nLIMIT 20\n",
+        "\nSELECT \n  COUNT(DISTINCT `customerID`) as franchise_loyalists\nFROM (\n  SELECT \n    `customerID`,\n    COUNT(DISTINCT `franchiseID`) as franchise_count\n  FROM `medium_articles`.`bakehouse`.`transactions`\n  WHERE `customerID` IS NOT NULL\n  GROUP BY `customerID`\n  HAVING COUNT(DISTINCT `franchiseID`) = 1\n)\n",
+        "\nSELECT \n  franchise_count,\n  COUNT(*) as customer_count\nFROM (\n  SELECT \n    `customerID`,\n    COUNT(DISTINCT `franchiseID`) as franchise_count\n  FROM `medium_articles`.`bakehouse`.`transactions`\n  WHERE `customerID` IS NOT NULL\n  GROUP BY `customerID`\n)\nGROUP BY franchise_count\nORDER BY franchise_count ASC\n"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 23.688
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many customers qualify as Franchise Loyalists?",
+      "case_id": "J03",
+      "category": "jargon",
+      "expected": "35",
+      "answer": [
+        "## Franchise Loyalists Count\n\n**35 customers** qualify as Franchise Loyalists. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a64861124193a16cd1cb761a89?o=7474655982012745&gra_focus=pub_toolu_bdrk_01CNSFYvGFfDvakPHfz1Hox4)\\]\n\nFranchise Loyalists are customers with at least three distinct transactions at one known franchise (purchases elsewhere are allowed)."
+      ],
+      "sql": [
+        "SELECT MEASURE(`franchise_loyalists`) AS `franchise_loyalists`\nFROM `medium_articles`.`bakehouse`.`customer_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 9.853
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How much revenue did Franchise Loyalists generate?",
+      "case_id": "J04",
+      "category": "jargon",
+      "expected": "9696",
+      "answer": [
+        "## Franchise Loyalist Revenue: 9,696\n\nFranchise Loyalists generated **9,696** in total revenue (in stored price units). \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a64e33134c80f12a84a162e0f9?o=7474655982012745&gra_focus=pub_toolu_bdrk_01FSSzY1h4BxqJ4692g77Y67)\\]\n\nThis represents the lifetime sales to customers who made at least three distinct transactions at one known franchise location, including all their purchases even if made at other locations."
+      ],
+      "sql": [
+        "SELECT MEASURE(`franchise_loyalist_revenue`) AS `franchise_loyalist_revenue`\nFROM `medium_articles`.`bakehouse`.`customer_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 10.553
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How much revenue did Franchise Loyalists generate?",
+      "case_id": "J04",
+      "category": "jargon",
+      "expected": "9696",
+      "answer": [
+        "## Franchise Loyalists Revenue: $66,471\n\nFranchise Loyalists generated **$66,471** in total revenue.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a65486123bb1ae42f44180294c?o=7474655982012745&gra_focus=pub_toolu_bdrk_015N23yvN2uhdtSX8TnWoJgd)\\]\n\nI defined **Franchise Loyalists** as customers who have made purchases at more than one franchise location \u2014 these are customers who demonstrate loyalty to the Bakehouse brand across multiple locations rather than just one specific store."
+      ],
+      "sql": [
+        "SELECT * FROM `medium_articles`.`bakehouse`.`transactions` LIMIT 10",
+        "SELECT * FROM `medium_articles`.`bakehouse`.`customers` LIMIT 10",
+        "\nWITH customer_franchise_counts AS (\n  SELECT \n    `customerID`,\n    COUNT(DISTINCT `franchiseID`) as num_franchises\n  FROM `medium_articles`.`bakehouse`.`transactions`\n  GROUP BY `customerID`\n),\nfranchise_loyalists AS (\n  SELECT `customerID`\n  FROM customer_franchise_counts\n  WHERE num_franchises > 1\n)\nSELECT \n  SUM(`totalPrice`) as total_revenue\nFROM `medium_articles`.`bakehouse`.`transactions`\nWHERE `customerID` IN (SELECT `customerID` FROM franchise_loyalists)\n"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 19.915
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many Globetrotters shopped with us?",
+      "case_id": "J05",
+      "category": "jargon",
+      "expected": "86",
+      "answer": [
+        "Please define Globetrotters?\n\nI searched the available data and could not find \"Globetrotters\" as a franchise name, product name, or customer attribute in the database. To provide an accurate count, I need clarification on what \"Globetrotters\" refers to in your business context.\n\nFor example, does it refer to:\n- A specific customer segment or loyalty program tier?\n- Customers who have shopped at multiple locations/continents?\n- A particular product line or category?\n- Something else specific to your business?"
+      ],
+      "sql": [
+        "SELECT * FROM `medium_articles`.`bakehouse`.`customers` LIMIT 10",
+        "SELECT * FROM `medium_articles`.`bakehouse`.`franchises` WHERE `name` ILIKE '%globetrotter%' LIMIT 10",
+        "SELECT DISTINCT `product` FROM `medium_articles`.`bakehouse`.`transactions` WHERE `product` ILIKE '%globetrotter%' LIMIT 10"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 20.761
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many Globetrotters shopped with us?",
+      "case_id": "J05",
+      "category": "jargon",
+      "expected": "86",
+      "answer": [
+        "## Globetrotter Customer Count\n\n**86** Globetrotters shopped with us.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a66cb91531bb33fc5afba97b3f?o=7474655982012745&gra_focus=pub_toolu_bdrk_01MrYWNUcM74qC2tbaqov4sX)\\]\n\nGlobetrotters are customers who bought in at least five different known franchise countries across their lifetime purchase history.",
+        "**Globetrotter Count**\n\n| globetrotters |\n| --- |\n| 86 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`globetrotters`) AS `globetrotters`\nFROM `medium_articles`.`bakehouse`.`customer_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "86",
+      "status": "correct",
+      "seconds": 10.501
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many Dormant Customers do we have?",
+      "case_id": "J06",
+      "category": "jargon",
+      "expected": "57",
+      "answer": [
+        "## Dormant Customers: 57\n\nYou have **57 dormant customers** \u2014 buyers whose last purchase was at least 3 calendar days before the latest sale in the dataset. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a672f91ad4861381599ab7bd32?o=7474655982012745&gra_focus=pub_toolu_bdrk_01KQGQ3ngARy2Ydgt7tvunf7)\\]",
+        "**Dormant Customer Count**\n\n| dormant_customers |\n| --- |\n| 57 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`dormant_customers`) AS `dormant_customers`\nFROM `medium_articles`.`bakehouse`.`customer_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "57",
+      "status": "correct",
+      "seconds": 10.615
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many Dormant Customers do we have?",
+      "case_id": "J06",
+      "category": "jargon",
+      "expected": "57",
+      "answer": [
+        "## Dormant Customers: 0\n\nYou have **0 dormant customers** in your system.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a6795c1fbbbd9ef8bc6d3819c7?o=7474655982012745&gra_focus=pub_toolu_bdrk_012HSfksFA924JAzacY1MdkL)\\]\n\nAll 300 customers in your database have made at least one transaction during the available transaction history (May 1-17, 2024).\\[[2](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a6795c1fbbbd9ef8bc6d3819c7?o=7474655982012745&gra_focus=pub_toolu_bdrk_01UXumqZDzzS1S7ebbFDQMdy)\\]\n\n### Additional Context\n\nSince the transaction data covers a short 2.5-week period in May 2024 and all customers made at least one purchase during that window, there are no customers who could be classified as dormant under the standard definition (customers with no purchase history).\n\nIf you're looking for customers with declining activity within that timeframe, only **3 customers** hadn't purchased in the last 7 days of the available data period.\\[[2](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a6795c1fbbbd9ef8bc6d3819c7?o=7474655982012745&gra_focus=pub_toolu_bdrk_01UXumqZDzzS1S7ebbFDQMdy)\\]"
+      ],
+      "sql": [
+        "\nSELECT \n  MIN(`dateTime`) as earliest_transaction,\n  MAX(`dateTime`) as latest_transaction,\n  COUNT(DISTINCT `customerID`) as total_unique_customers\nFROM `medium_articles`.`bakehouse`.`transactions`\n",
+        "\nSELECT \n  COUNT(DISTINCT c.`customerID`) as dormant_customers\nFROM `medium_articles`.`bakehouse`.`customers` c\nLEFT JOIN `medium_articles`.`bakehouse`.`transactions` t \n  ON c.`customerID` = t.`customerID`\nWHERE t.`customerID` IS NULL\n",
+        "\nWITH last_purchase AS (\n  SELECT \n    `customerID`,\n    MAX(`dateTime`) as last_purchase_date\n  FROM `medium_articles`.`bakehouse`.`transactions`\n  GROUP BY `customerID`\n),\nlatest_data_date AS (\n  SELECT MAX(`dateTime`) as max_date\n  FROM `medium_articles`.`bakehouse`.`transactions`\n)\nSELECT \n  COUNT(DISTINCT c.`customerID`) as total_customers,\n  COUNT(DISTINCT lp.`customerID`) as customers_with_transactions,\n  COUNT(DISTINCT CASE \n    WHEN DATEDIFF((SELECT max_date FROM latest_data_date), lp.last_purchase_date) > 7 \n    THEN lp.`customerID` \n  END) as dormant_7_days,\n  COUNT(DISTINCT CASE \n    WHEN DATEDIFF((SELECT max_date FROM latest_data_date), lp.last_purchase_date) > 14 \n    THEN lp.`customerID` \n  END) as dormant_14_days\nFROM `medium_articles`.`bakehouse`.`customers` c\nLEFT JOIN last_purchase lp ON c.`customerID` = lp.`customerID`\nCROSS JOIN latest_data_date\n"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 27.754
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many Golden Baskets did we sell?",
+      "case_id": "J07",
+      "category": "jargon",
+      "expected": "56",
+      "answer": [
+        "## No \"Golden Baskets\" Found\n\nThere is no product called \"Golden Basket\" (or \"Golden Baskets\") in the transactions data. \n\nThe available products are:\n- Austin Almond Biscotti\n- Golden Gate Ginger\n- Orchard Oasis\n- Outback Oatmeal\n- Pearly Pies\n- Tokyo Tidbits",
+        "**All Products**\n\n| product |\n| --- |\n| Austin Almond Biscotti |\n| Golden Gate Ginger |\n| Orchard Oasis |\n| Outback Oatmeal |\n| Pearly Pies |\n| Tokyo Tidbits |",
+        "If you were referring to a different product name, please let me know which one you'd like to check."
+      ],
+      "sql": [
+        "\nSELECT SUM(`quantity`) as total_golden_baskets\nFROM `medium_articles`.`bakehouse`.`transactions`\nWHERE `product` ILIKE '%Golden Basket%'\n",
+        "\nSELECT DISTINCT `product`\nFROM `medium_articles`.`bakehouse`.`transactions`\nWHERE `product` ILIKE '%golden%' OR `product` ILIKE '%basket%'\nLIMIT 20\n",
+        "\nSELECT DISTINCT `product`\nFROM `medium_articles`.`bakehouse`.`transactions`\nORDER BY `product`\n"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 19.787
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many Golden Baskets did we sell?",
+      "case_id": "J07",
+      "category": "jargon",
+      "expected": "56",
+      "answer": [
+        "## Golden Baskets Sold\n\nYou sold **56 Golden Baskets** across the entire sales history. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a695a91f7f9e4cadac96a6b2cb?o=7474655982012745&gra_focus=pub_toolu_bdrk_01JmT3q85nsJaQ5TGwBpW4fv)\\]\n\nGolden Baskets are defined as transactions containing at least eight units and exceeding 100 in stored price units."
+      ],
+      "sql": [
+        "SELECT MEASURE(`golden_baskets`) AS `golden_baskets`\nFROM `medium_articles`.`bakehouse`.`basket_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 10.362
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "What was total Golden Basket revenue?",
+      "case_id": "J08",
+      "category": "jargon",
+      "expected": "7428",
+      "answer": [
+        "## Total Golden Basket Revenue: 7,428\n\nThe total revenue from Golden Baskets (high-value hauls with at least eight units and exceeding 100 in stored price units) is **7,428** in stored price units across all available history.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a69bd310b590b347989c7667e2?o=7474655982012745&gra_focus=pub_toolu_bdrk_01NVM14UDVYB8BhbVWta71Gb)\\]",
+        "**Total Golden Basket Revenue**\n\n| total_golden_basket_revenue |\n| --- |\n| 7428 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`golden_basket_revenue`) AS `total_golden_basket_revenue`\nFROM `medium_articles`.`bakehouse`.`basket_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "7428",
+      "status": "correct",
+      "seconds": 9.984
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "What was total Golden Basket revenue?",
+      "case_id": "J08",
+      "category": "jargon",
+      "expected": "7428",
+      "answer": [
+        "## Golden Basket Not Found\n\nI searched the franchises table and **could not find a franchise named \"Golden Basket\"**. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a6a1c71dfcbb5eda395d210af8?o=7474655982012745&gra_focus=pub_toolu_bdrk_01KxvEyXpGxNyVAZhfUZWtaq)\\]\n\nThe available franchises include names like Golden Crumbs, Baked Bliss, Sugar Rush, and various location-based names (Tokyo Treats, Osaka Ovens, etc.), but no \"Golden Basket\" franchise exists in the data.",
+        "**All Franchise Names**\n\n| name |\n| --- |\n| Aomori Appetites |\n| Baked Bliss |\n| Batter Up |\n| Butter Babies |\n| Butter Bliss |\n| Buttercream Dreams |\n| Caramel Cravings |\n| Chiba Chews |\n| Crumble Delights |\n| Crumbly Creations |\n| Crumby Delights |\n| Crust Couture |\n| Dough Delights |\n| Dough Dreamers |\n| Doughy Dreams |\n| Flour Power |\n| Floured Fantasies |\n| Frosted Fantasies |\n| Fukuoka Fancies |\n| Golden Crumbs |\n| Hiratsuka Hideaways |\n| Hiroshima Delicacies |\n| Kagoshima Confections |\n| Kanazawa Konfections |\n| Kobe Konfections |\n| Kumamoto Crumbles |\n| Kyoto Kravings |\n| Matsuyama Morsels |\n| Nagoya Nibbles |\n| Naha Nibbles |\n| Niigata Nibbles |\n| Okayama Ovens |\n| Osaka Ovens |\n| Sapporo Sweets |\n| Sendai Savories |\n| Sugar High |\n| Sugar Rush |\n| Sugar Shack |\n| Suita Sweets |\n| Sweet Sinsations |\n| Sweet Temptations |\n| Sweetie Pies |\n| The Bake Shoppe |\n| The Baking Lab |\n| The Crumbly Nook |\n| Tokyo Treats |",
+        "If you meant a different franchise name, please let me know and I can calculate the revenue for that location."
+      ],
+      "sql": [
+        "\nSELECT \n  f.`name` AS franchise_name,\n  SUM(t.`totalPrice`) AS total_revenue\nFROM `medium_articles`.`bakehouse`.`transactions` t\nINNER JOIN `medium_articles`.`bakehouse`.`franchises` f\n  ON t.`franchiseID` = f.`franchiseID`\nWHERE f.`name` ILIKE '%Golden Basket%'\nGROUP BY f.`name`\n",
+        "\nSELECT DISTINCT `name`\nFROM `medium_articles`.`bakehouse`.`franchises`\nWHERE `name` ILIKE '%golden%' OR `name` ILIKE '%basket%'\nORDER BY `name`\n",
+        "\nSELECT DISTINCT `name`\nFROM `medium_articles`.`bakehouse`.`franchises`\nORDER BY `name`\nLIMIT 50\n"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 21.279
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many transactions took place during Morning Rush?",
+      "case_id": "J09",
+      "category": "jargon",
+      "expected": "568",
+      "answer": [
+        "## Morning Rush Transactions: 568\n\n**568 transactions** took place during Morning Rush (6:00 AM - 9:59 AM).\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a6ae8912ddbb6938dcc724b862?o=7474655982012745&gra_focus=pub_toolu_bdrk_01MwTYCyEvcmdXbfHqcfo6KE)\\]\n\nI defined **Morning Rush** as transactions occurring between 6:00 AM and 9:59 AM (hours 6-9), which represents the typical morning peak period for a bakehouse."
+      ],
+      "sql": [
+        "SELECT `dateTime`, `transactionID`, `product` \nFROM `medium_articles`.`bakehouse`.`transactions` \nORDER BY `dateTime` \nLIMIT 20",
+        "SELECT \n  HOUR(`dateTime`) AS hour_of_day,\n  COUNT(*) AS transaction_count\nFROM `medium_articles`.`bakehouse`.`transactions`\nWHERE `dateTime` IS NOT NULL\nGROUP BY HOUR(`dateTime`)\nORDER BY hour_of_day",
+        "SELECT COUNT(*) AS morning_rush_transactions\nFROM `medium_articles`.`bakehouse`.`transactions`\nWHERE HOUR(`dateTime`) >= 6 AND HOUR(`dateTime`) <= 9"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 22.615
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many transactions took place during Morning Rush?",
+      "case_id": "J09",
+      "category": "jargon",
+      "expected": "568",
+      "answer": [
+        "## Morning Rush Transactions\n\n**568 transactions** took place during Morning Rush across the entire sales history. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a6bbfc111ca5a02b45f54ec9b5?o=7474655982012745&gra_focus=pub_toolu_bdrk_01YJqpTnL4wMo6WHwQfcBB4q)\\]\n\nMorning Rush covers transactions starting from 06:00 inclusive to 10:00 exclusive in warehouse session time.",
+        "**Morning Rush Transaction Count**\n\n| morning_rush_transactions |\n| --- |\n| 568 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`morning_rush_transactions`) AS `morning_rush_transactions`\nFROM `medium_articles`.`bakehouse`.`basket_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "568",
+      "status": "correct",
+      "seconds": 10.646
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "What was Morning Rush revenue?",
+      "case_id": "J10",
+      "category": "jargon",
+      "expected": "10998",
+      "answer": [
+        "## Morning Rush Revenue: 10,998\n\nThe total **Morning Rush revenue was 10,998** in stored price units across all breakfast window purchases (06:00\u201310:00 warehouse session time). \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a6c2481eefa7397e57645e42a2?o=7474655982012745&gra_focus=pub_toolu_bdrk_01BhJJTA9XGmnmQZfEHjKEf9)\\]",
+        "**Morning Rush Revenue**\n\n| morning_rush_revenue |\n| --- |\n| 10998 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`morning_rush_revenue`) AS `morning_rush_revenue`\nFROM `medium_articles`.`bakehouse`.`basket_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "10998",
+      "status": "correct",
+      "seconds": 9.764
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "What was Morning Rush revenue?",
+      "case_id": "J10",
+      "category": "jargon",
+      "expected": "10998",
+      "answer": [
+        "## Morning Rush Product Not Found\n\nThere is no product named \"Morning Rush\" in the transactions data.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a6c8221af0abe3aa83f4e577da?o=7474655982012745&gra_focus=pub_toolu_bdrk_01FZscZ6onmLvLKcsGooo6k4)\\]\n\nThe available products in the bakehouse system are:\n- Austin Almond Biscotti\n- Golden Gate Ginger\n- Orchard Oasis\n- Outback Oatmeal\n- Pearly Pies\n- Tokyo Tidbits\n\nIf you're looking for revenue from one of these products, please let me know which one you'd like to analyze."
+      ],
+      "sql": [
+        "\nSELECT \n  SUM(`totalPrice`) as total_revenue\nFROM `medium_articles`.`bakehouse`.`transactions`\nWHERE `product` ILIKE '%Morning Rush%'\n",
+        "\nSELECT DISTINCT `product`\nFROM `medium_articles`.`bakehouse`.`transactions`\nWHERE `product` IS NOT NULL\nORDER BY `product`\nLIMIT 20\n"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 15.428
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many franchises are Revenue Champions?",
+      "case_id": "J11",
+      "category": "jargon",
+      "expected": "5",
+      "answer": [
+        "Please define Revenue Champions?\n\nI found that the bakehouse dataset contains 48 franchises across different sizes (XL, XXL, L, M, S), but there is no explicit \"Revenue Champions\" designation in the data. \n\nTo answer your question accurately, I need clarification on what qualifies a franchise as a \"Revenue Champion.\" Some possible interpretations include:\n- Franchises of a specific size category (e.g., XXL or XL)\n- Top franchises by total revenue (e.g., top 10% or top performers)\n- Franchises exceeding a specific revenue threshold\n- Franchises with the highest revenue in their region or size category\n\nOnce you define what \"Revenue Champions\" means, I can provide the exact count."
+      ],
+      "sql": [
+        "\nSELECT \n  `franchiseID`,\n  SUM(`totalPrice`) as total_revenue,\n  COUNT(DISTINCT `transactionID`) as transaction_count,\n  COUNT(DISTINCT `customerID`) as customer_count\nFROM `medium_articles`.`bakehouse`.`transactions`\nWHERE `totalPrice` IS NOT NULL\nGROUP BY `franchiseID`\nORDER BY total_revenue DESC\nLIMIT 20\n",
+        "\nSELECT *\nFROM `medium_articles`.`bakehouse`.`franchises`\nLIMIT 5\n",
+        "\nSELECT \n  `size`,\n  COUNT(*) as franchise_count\nFROM `medium_articles`.`bakehouse`.`franchises`\nWHERE `size` IS NOT NULL\nGROUP BY `size`\nORDER BY franchise_count DESC\n",
+        "\nSELECT \n  `name`,\n  `franchiseID`,\n  `size`\nFROM `medium_articles`.`bakehouse`.`franchises`\nWHERE `name` ILIKE '%champion%' OR `name` ILIKE '%revenue%'\nLIMIT 10\n"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 20.683
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many franchises are Revenue Champions?",
+      "case_id": "J11",
+      "category": "jargon",
+      "expected": "5",
+      "answer": [
+        "## Revenue Champions Count\n\nThere are **5 franchises** that are Revenue Champions.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a6ddb514eb9578fbb7c89954d3?o=7474655982012745&gra_focus=pub_toolu_bdrk_01RL36zNmBdWEpwMZRMDNEXb)\\]\n\nRevenue Champions are defined as the highest revenue decile of selling franchises with known IDs, rounded up, with ties broken by lowest franchise ID."
+      ],
+      "sql": [
+        "SELECT MEASURE(`revenue_champions`) AS `revenue_champions`\nFROM `medium_articles`.`bakehouse`.`franchise_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 9.636
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How much revenue did Revenue Champions generate?",
+      "case_id": "J12",
+      "category": "jargon",
+      "expected": "18960",
+      "answer": [
+        "## Revenue Champions Generated 18,960 in Total Revenue\n\nRevenue Champions\u2014the top revenue decile of selling franchises\u2014generated **18,960** in total sales.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a6e35e1ba0beb2f8298af7f4c2?o=7474655982012745&gra_focus=pub_toolu_bdrk_01JSxYdvT3AxZujsn6zRSTMB)\\]",
+        "**Revenue Champions Total Revenue**\n\n| champion_revenue |\n| --- |\n| 18960 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`champion_revenue`) AS `champion_revenue`\nFROM `medium_articles`.`bakehouse`.`franchise_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "18960",
+      "status": "correct",
+      "seconds": 9.838
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How much revenue did Revenue Champions generate?",
+      "case_id": "J12",
+      "category": "jargon",
+      "expected": "18960",
+      "answer": [
+        "## Revenue Champions Not Found\n\nI searched across all available tables in the bakehouse database but could not find any entity named \"Revenue Champions.\"\n\nI checked:\n- **Franchises**: No franchise with \"Revenue Champions\" in the name \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a6e9491e21886d25205f76a7ae?o=7474655982012745&gra_focus=pub_toolu_bdrk_017UuCs1QbdnRymfaeWzU1CY)\\]\n- **Customers**: No customers with \"Revenue\" or \"Champions\" in their names \\[[2](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a6e9491e21886d25205f76a7ae?o=7474655982012745&gra_focus=pub_toolu_bdrk_0194wCpzbb4ikWJYA9xTrjJb)\\]\n- **Products**: No products matching \"Revenue Champions\" \\[[3](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a6e9491e21886d25205f76a7ae?o=7474655982012745&gra_focus=pub_toolu_bdrk_01RWi4YJR2EzHYpApDuLXovE)\\]\n\nThe database contains:\n- Franchises with names like \"Golden Crumbs,\" \"The Crumbly Nook,\" \"Tokyo Treats,\" etc. \\[[4](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a6e9491e21886d25205f76a7ae?o=7474655982012745&gra_focus=pub_toolu_bdrk_01Wttw1xv6RJxSDp83m5VRwu)\\]\n- Products like \"Golden Gate Ginger,\" \"Austin Almond Biscotti,\" \"Pearly Pies,\" etc. \\[[5](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a6e9491e21886d25205f76a7ae?o=7474655982012745&gra_focus=pub_toolu_bdrk_0126awG1s9rQqds5LLJi5zFh)\\]\n- Individual customers with standard first and last names \\[[6](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a6e9491e21886d25205f76a7ae?o=7474655982012745&gra_focus=pub_toolu_bdrk_01En6jxk8uC7tLtT7tvep2L3)\\]\n\nCould you clarify what \"Revenue Champions\" refers to? It might be:\n- A specific franchise (please provide the exact name)\n- A product category or specific product\n- A customer segment or group\n- Something else in the data"
+      ],
+      "sql": [
+        "SELECT `name`, `franchiseID`, `city`, `country` FROM `medium_articles`.`bakehouse`.`franchises` WHERE `name` ILIKE '%Revenue Champions%' LIMIT 10",
+        "SELECT `customerID`, `first_name`, `last_name`, `email_address` FROM `medium_articles`.`bakehouse`.`customers` WHERE `first_name` ILIKE '%Revenue%' OR `last_name` ILIKE '%Champions%' LIMIT 10",
+        "SELECT DISTINCT `product` FROM `medium_articles`.`bakehouse`.`transactions` WHERE `product` ILIKE '%Revenue Champions%' LIMIT 10",
+        "SELECT `name`, `franchiseID` FROM `medium_articles`.`bakehouse`.`franchises` LIMIT 20",
+        "SELECT DISTINCT `product` FROM `medium_articles`.`bakehouse`.`transactions` LIMIT 20",
+        "SELECT `customerID`, `first_name`, `last_name` FROM `medium_articles`.`bakehouse`.`customers` LIMIT 20"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 30.437
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many reviews qualify as Deep Feedback?",
+      "case_id": "J13",
+      "category": "jargon",
+      "expected": "18",
+      "answer": [
+        "Please define **Deep Feedback**?\n\nI can see the reviews table contains customer reviews with varying lengths and levels of detail, but \"Deep Feedback\" is not defined in the available data schema. To accurately count how many reviews qualify, I need to understand what criteria define \"Deep Feedback.\"\n\nFor example, does it refer to:\n- Reviews above a certain character length?\n- Reviews that mention multiple products?\n- Reviews with specific structural elements (like titles, ratings, multiple paragraphs)?\n- Some other business-specific criteria?\n\nOnce you clarify the definition, I'll be able to provide the exact count."
+      ],
+      "sql": [
+        "SELECT `review`, `franchiseID`, `review_date`, `new_id`, LENGTH(`review`) as review_length FROM `medium_articles`.`bakehouse`.`reviews` LIMIT 20"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 13.608
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many reviews qualify as Deep Feedback?",
+      "case_id": "J13",
+      "category": "jargon",
+      "expected": "18",
+      "answer": [
+        "## Deep Feedback Reviews\n\n**18 reviews** qualify as Deep Feedback across the entire sales history. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a703841ac580c34e4f9540272f?o=7474655982012745&gra_focus=pub_toolu_bdrk_01Myo3aHT5tCJQ35hBqKdizD)\\]\n\nDeep Feedback reviews contain at least 1000 characters after trimming spaces, representing the most detailed customer write-ups in the dataset.",
+        "**Deep Feedback Review Count**\n\n| deep_feedback |\n| --- |\n| 18 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`deep_feedback`) AS `deep_feedback`\nFROM `medium_articles`.`bakehouse`.`feedback_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "18",
+      "status": "correct",
+      "seconds": 10.164
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "What was bulk sales revenue?",
+      "case_id": "J14",
+      "category": "jargon",
+      "expected": "57372",
+      "answer": [
+        "## Bulk Sales Revenue: **57,372**\n\nTotal bulk sales revenue was **57,372** in stored price units across the entire sales history.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a7098d13359da48bcf05c20e95?o=7474655982012745&gra_focus=pub_toolu_bdrk_01CGjAnRTfib9nudBP77NR65)\\]",
+        "**Total Bulk Sales Revenue**\n\n| bulk_sales_revenue |\n| --- |\n| 57372 |",
+        "**Note:** Bulk purchases are defined as transactions containing at least five units on a single line."
+      ],
+      "sql": [
+        "\nSELECT MEASURE(`bulk_sales_revenue`) AS `bulk_sales_revenue`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nGROUP BY ALL\n"
+      ],
+      "tools": [],
+      "value": "57372",
+      "status": "correct",
+      "seconds": 9.885
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "What was bulk sales revenue?",
+      "case_id": "J14",
+      "category": "jargon",
+      "expected": "57372",
+      "answer": [
+        "## Bulk Sales Revenue: $17,028\n\nThe total bulk sales revenue is **$17,028**.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a70f76109cbd13994b9132265d?o=7474655982012745&gra_focus=pub_toolu_bdrk_01FxstTXuSCYJXbfA4NKYHyQ)\\]\n\nI defined **bulk sales** as transactions with a quantity greater than 10 units \u2014 alternatives include using different quantity thresholds such as 20+ units or the top 10% of transactions by size.\n\nThis threshold was chosen because the data shows that 90% of all transactions have 10 or fewer units, with an average quantity of about 7 units and a median of 6 units.\\[[2](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a70f76109cbd13994b9132265d?o=7474655982012745&gra_focus=pub_toolu_bdrk_0158dx4N4PRWABDEtNaLXDtk)\\] Transactions above this level represent unusually large orders that stand out from typical customer purchases."
+      ],
+      "sql": [
+        "SELECT `product`, `quantity`, `unitPrice`, `totalPrice`, `dateTime`\nFROM `medium_articles`.`bakehouse`.`transactions`\nORDER BY `quantity` DESC\nLIMIT 20",
+        "SELECT \n  MIN(`quantity`) as min_qty,\n  MAX(`quantity`) as max_qty,\n  AVG(`quantity`) as avg_qty,\n  PERCENTILE(`quantity`, 0.5) as median_qty,\n  PERCENTILE(`quantity`, 0.75) as p75_qty,\n  PERCENTILE(`quantity`, 0.90) as p90_qty,\n  COUNT(*) as total_transactions\nFROM `medium_articles`.`bakehouse`.`transactions`",
+        "SELECT SUM(`totalPrice`) as bulk_sales_revenue\nFROM `medium_articles`.`bakehouse`.`transactions`\nWHERE `quantity` > 10"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 21.792
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many long-form reviews were received?",
+      "case_id": "J15",
+      "category": "jargon",
+      "expected": "63",
+      "answer": [
+        "## 204 Long-Form Reviews Received\n\nThe bakehouse received **204 long-form reviews** in total.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a71c6b16b9a813f43680903eb5?o=7474655982012745&gra_focus=pub_toolu_bdrk_01CiRLmp82CwYyJL8pqomnGT)\\]"
+      ],
+      "sql": [
+        "SELECT COUNT(*) as total_reviews FROM `medium_articles`.`bakehouse`.`reviews`"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 8.11
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many long-form reviews were received?",
+      "case_id": "J15",
+      "category": "jargon",
+      "expected": "63",
+      "answer": [
+        "## Long-Form Reviews Received\n\nBakehouse received **63 long-form reviews** (reviews containing at least 700 characters after trimming spaces). \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a721401643947daf9fc260a8ab?o=7474655982012745&gra_focus=pub_toolu_bdrk_01QAhUbXuDxHQi6gFVCZ2LHp)\\]"
+      ],
+      "sql": [
+        "SELECT MEASURE(`long_form_reviews`) AS `long_form_reviews`\nFROM `medium_articles`.`bakehouse`.`feedback_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 9.109
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many frequent shoppers are there?",
+      "case_id": "S01",
+      "category": "synonym",
+      "expected": "43",
+      "answer": [
+        "## Frequent Shoppers\n\nThere are **43 frequent shoppers** (Power Buyers) in the dataset. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a726ae1577bf2c231c782cdd1d?o=7474655982012745&gra_focus=pub_toolu_bdrk_01EJduoJRaXHyJ5JVt21yiyH)\\]\n\nPower Buyers are customers who have made at least fifteen distinct lifetime transactions.",
+        "**Frequent Shoppers Count**\n\n| frequent_shoppers |\n| --- |\n| 43 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`power_buyers`) AS `frequent_shoppers`\nFROM `medium_articles`.`bakehouse`.`customer_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "43",
+      "status": "correct",
+      "seconds": 9.755
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many frequent shoppers are there?",
+      "case_id": "S01",
+      "category": "synonym",
+      "expected": "43",
+      "answer": [
+        "## Frequent Shoppers Count\n\nThere are **205 frequent shoppers** in the bakehouse customer base.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a72c7e1216a18e606ec501b7db?o=7474655982012745&gra_focus=pub_toolu_bdrk_01KW3rastVeayvGR4bMwFgis)\\]\n\nI defined **frequent shoppers** as customers with 10 or more transactions \u2014 this captures the most engaged customer segment above the typical 6-10 transaction range. This group includes:\n\n- **163 customers** with 11-20 transactions\n- **2 customers** with 20+ transactions (the top shoppers have 21 and 22 transactions)",
+        "**Distribution of customers by transaction frequency**\n\n| frequency_bucket | customer_count |\n| --- | --- |\n| 2-5 transactions | 9 |\n| 6-10 transactions | 128 |\n| 11-20 transactions | 161 |\n| 20+ transactions | 2 |",
+        "The majority of customers (128) fall in the 6-10 transaction range, making the 10+ threshold a meaningful dividing line for identifying truly frequent shoppers."
+      ],
+      "sql": [
+        "\nSELECT \n  `customerID`,\n  COUNT(DISTINCT `transactionID`) as transaction_count,\n  COUNT(DISTINCT DATE(`dateTime`)) as days_shopped,\n  MIN(`dateTime`) as first_purchase,\n  MAX(`dateTime`) as last_purchase\nFROM `medium_articles`.`bakehouse`.`transactions`\nWHERE `customerID` IS NOT NULL\nGROUP BY `customerID`\nORDER BY transaction_count DESC\nLIMIT 20\n",
+        "\nSELECT \n  CASE \n    WHEN transaction_count = 1 THEN '1 transaction'\n    WHEN transaction_count BETWEEN 2 AND 5 THEN '2-5 transactions'\n    WHEN transaction_count BETWEEN 6 AND 10 THEN '6-10 transactions'\n    WHEN transaction_count BETWEEN 11 AND 20 THEN '11-20 transactions'\n    WHEN transaction_count > 20 THEN '20+ transactions'\n  END as frequency_bucket,\n  COUNT(DISTINCT `customerID`) as customer_count\nFROM (\n  SELECT \n    `customerID`,\n    COUNT(DISTINCT `transactionID`) as transaction_count\n  FROM `medium_articles`.`bakehouse`.`transactions`\n  WHERE `customerID` IS NOT NULL\n  GROUP BY `customerID`\n)\nGROUP BY frequency_bucket\nORDER BY MIN(transaction_count)\n",
+        "\nSELECT \n  COUNT(DISTINCT `customerID`) as frequent_shopper_count\nFROM (\n  SELECT \n    `customerID`,\n    COUNT(DISTINCT `transactionID`) as transaction_count\n  FROM `medium_articles`.`bakehouse`.`transactions`\n  WHERE `customerID` IS NOT NULL\n  GROUP BY `customerID`\n  HAVING COUNT(DISTINCT `transactionID`) >= 10\n)\n"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 20.08
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "What was total frequent shopper spend?",
+      "case_id": "S02",
+      "category": "synonym",
+      "expected": "13914",
+      "answer": [
+        "## Unable to Calculate Frequent Shopper Spend\n\nPlease define **frequent shopper**?\n\nThe available data tables (`customers` and `transactions`) do not contain any field or indicator that identifies frequent shoppers or distinguishes them from regular customers. To calculate total frequent shopper spend, I need you to specify how frequent shoppers should be defined, such as:\n\n- Customers who made purchases more than X times\n- Customers who spent more than $X total\n- Customers who shopped within a specific time period\n- Any other business criteria your organization uses\n\nOnce you provide the definition, I'll be able to calculate the total spend for that customer segment."
+      ],
+      "sql": [
+        "SELECT * FROM `medium_articles`.`bakehouse`.`transactions` LIMIT 10",
+        "SELECT * FROM `medium_articles`.`bakehouse`.`customers` LIMIT 10",
+        "SELECT DISTINCT `product` FROM `medium_articles`.`bakehouse`.`transactions` ORDER BY `product`"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 16.567
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "What was total frequent shopper spend?",
+      "case_id": "S02",
+      "category": "synonym",
+      "expected": "13914",
+      "answer": [
+        "## Total Frequent Shopper Spend: 13,914\n\nThe lifetime sales to Power Buyers (frequent shoppers with at least 15 distinct transactions) totaled **13,914** in stored price units.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a7425c14b8a08e9dd1951c7fb4?o=7474655982012745&gra_focus=pub_toolu_bdrk_01QHiUUwAHwaojgkqrzRFqZS)\\]",
+        "**Total Frequent Shopper Spend**\n\n| total_frequent_shopper_spend |\n| --- |\n| 13914 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`power_buyer_revenue`) AS `total_frequent_shopper_spend`\nFROM `medium_articles`.`bakehouse`.`customer_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "13914",
+      "status": "correct",
+      "seconds": 9.819
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many repeat-location shoppers shopped with us?",
+      "case_id": "S03",
+      "category": "synonym",
+      "expected": "35",
+      "answer": [
+        "## Repeat-Location Shoppers\n\n**35** repeat-location shoppers (franchise loyalists) have shopped with us.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a748301b0faed8fb02a9bbf3e3?o=7474655982012745&gra_focus=pub_toolu_bdrk_01QFgFxqhWk3ZMc9Sk9bm6My)\\]\n\nThese are customers who made at least three distinct transactions at one known franchise location.",
+        "**Franchise Loyalists Count**\n\n| franchise_loyalists |\n| --- |\n| 35 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`franchise_loyalists`) AS `franchise_loyalists`\nFROM `medium_articles`.`bakehouse`.`customer_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "35",
+      "status": "correct",
+      "seconds": 9.746
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many repeat-location shoppers shopped with us?",
+      "case_id": "S03",
+      "category": "synonym",
+      "expected": "35",
+      "answer": [
+        "## 300 Repeat-Location Shoppers\n\n**300 customers** have shopped at more than one franchise location.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a74e031dd4be9aafd29d56c4c4?o=7474655982012745&gra_focus=pub_toolu_bdrk_012xWG7k2pXUMt6P8839Vq7g)\\]",
+        "**Repeat-Location Shoppers Count**\n\n| repeat_location_shoppers |\n| --- |\n| 300 |"
+      ],
+      "sql": [
+        "\nSELECT COUNT(DISTINCT `customerID`) as repeat_location_shoppers\nFROM (\n  SELECT `customerID`, COUNT(DISTINCT `franchiseID`) as location_count\n  FROM `medium_articles`.`bakehouse`.`transactions`\n  WHERE `customerID` IS NOT NULL\n  GROUP BY `customerID`\n  HAVING COUNT(DISTINCT `franchiseID`) > 1\n)\n"
+      ],
+      "tools": [],
+      "value": "300",
+      "status": "incorrect",
+      "seconds": 9.5
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many international explorers bought from us?",
+      "case_id": "S04",
+      "category": "synonym",
+      "expected": "86",
+      "answer": [
+        "## International Customers - Definition Needed\n\nTo answer how many international explorers bought from you, I need to know which country is your **domestic/home market**. \n\nThe customer data shows three countries:\n- **Australia**: 108 customers\n- **USA**: 99 customers  \n- **Japan**: 93 customers",
+        "**Customer count by country**\n\n| country | customer_count |\n| --- | --- |\n| Australia | 108 |\n| USA | 99 |\n| Japan | 93 |",
+        "**Could you please clarify which country is your domestic market?** Once I know that, I can tell you the exact count of international customers (those from the other two countries)."
+      ],
+      "sql": [
+        "SELECT `country`, COUNT(DISTINCT `customerID`) as customer_count\nFROM `medium_articles`.`bakehouse`.`customers`\nWHERE `country` IS NOT NULL\nGROUP BY `country`\nORDER BY customer_count DESC"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 11.424
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many international explorers bought from us?",
+      "case_id": "S04",
+      "category": "synonym",
+      "expected": "86",
+      "answer": [
+        "## International Explorers\n\n**86** international explorers (Globetrotters) have bought from us.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a75a771d97a9643930047c6a94?o=7474655982012745&gra_focus=pub_toolu_bdrk_018GvwMMEzEXG1AFL8NBTFgb)\\]\n\nThese are customers who purchased in at least five different franchise countries across our locations."
+      ],
+      "sql": [
+        "SELECT MEASURE(`globetrotters`) AS `globetrotters`\nFROM `medium_articles`.`bakehouse`.`customer_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 9.774
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "What is the count of lapsed buyers?",
+      "case_id": "S05",
+      "category": "synonym",
+      "expected": "57",
+      "answer": [
+        "## Lapsed Buyers Count\n\nThere are **57 lapsed buyers** (dormant customers). These are customers whose last purchase was at least 3 calendar days before the latest sale in the dataset.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a7604f129db459fc628589f94f?o=7474655982012745&gra_focus=pub_toolu_bdrk_01TAfzK9qKGy83zrKGRBi5HF)\\]",
+        "**Count of Lapsed Buyers**\n\n| lapsed_buyers |\n| --- |\n| 57 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`dormant_customers`) AS `lapsed_buyers`\nFROM `medium_articles`.`bakehouse`.`customer_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "57",
+      "status": "correct",
+      "seconds": 9.864
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "What is the count of lapsed buyers?",
+      "case_id": "S05",
+      "category": "synonym",
+      "expected": "57",
+      "answer": [
+        "## Lapsed Buyers Count: 3\n\nThere are **3 lapsed buyers** in the dataset.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a7662e19fca213ea6f07161117?o=7474655982012745&gra_focus=pub_toolu_bdrk_01QJV2MN2MmktAmj7DTNuNKk)\\]\n\nI defined a **lapsed buyer** as a customer whose most recent transaction occurred more than 7 days before the latest transaction date in the dataset (May 17, 2024). This means these customers had no purchase activity in the final week of the data period.\n\n### Context\n\nThe transaction data spans only 17 days (May 1-17, 2024), so a traditional 90-day lapsing definition wouldn't apply. Out of 300 total customers\\[[2](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a7662e19fca213ea6f07161117?o=7474655982012745&gra_focus=pub_toolu_bdrk_01Phr8FZvh2i4B1NbGmoQUtK)\\]:\n- **87 customers** made purchases on the final day (May 17)\n- **109 customers** last purchased 1 day before the end\n- **297 customers** (99%) were active within the last week\n- **3 customers** (1%) had no activity for more than 7 days before the dataset ended",
+        "**Distribution of Days Since Last Purchase**\n\n| days_since_last_purchase | customer_count |\n| --- | --- |\n| 10 | 1 |\n| 8 | 2 |\n| 7 | 1 |\n| 6 | 2 |\n| 5 | 5 |\n| 4 | 12 |\n| 3 | 34 |\n| 2 | 47 |\n| 1 | 109 |\n| 0 | 87 |"
+      ],
+      "sql": [
+        "\nSELECT \n  MIN(`dateTime`) as earliest_transaction,\n  MAX(`dateTime`) as latest_transaction,\n  COUNT(DISTINCT `customerID`) as total_customers,\n  COUNT(*) as total_transactions\nFROM `medium_articles`.`bakehouse`.`transactions`\n",
+        "\nWITH customer_last_transaction AS (\n  SELECT \n    `customerID`,\n    MAX(`dateTime`) as last_transaction_date\n  FROM `medium_articles`.`bakehouse`.`transactions`\n  GROUP BY `customerID`\n),\nlatest_date AS (\n  SELECT MAX(`dateTime`) as max_date\n  FROM `medium_articles`.`bakehouse`.`transactions`\n)\nSELECT \n  COUNT(DISTINCT clt.`customerID`) as lapsed_buyer_count\nFROM customer_last_transaction clt\nCROSS JOIN latest_date ld\nWHERE DATEDIFF(ld.max_date, clt.last_transaction_date) > 90\n",
+        "\nWITH customer_last_transaction AS (\n  SELECT \n    `customerID`,\n    MAX(`dateTime`) as last_transaction_date\n  FROM `medium_articles`.`bakehouse`.`transactions`\n  GROUP BY `customerID`\n),\nlatest_date AS (\n  SELECT MAX(`dateTime`) as max_date\n  FROM `medium_articles`.`bakehouse`.`transactions`\n)\nSELECT \n  DATEDIFF(ld.max_date, clt.last_transaction_date) as days_since_last_purchase,\n  COUNT(DISTINCT clt.`customerID`) as customer_count\nFROM customer_last_transaction clt\nCROSS JOIN latest_date ld\nGROUP BY days_since_last_purchase\nORDER BY days_since_last_purchase DESC\n",
+        "\nWITH customer_last_transaction AS (\n  SELECT \n    `customerID`,\n    MAX(`dateTime`) as last_transaction_date\n  FROM `medium_articles`.`bakehouse`.`transactions`\n  GROUP BY `customerID`\n),\nlatest_date AS (\n  SELECT MAX(`dateTime`) as max_date\n  FROM `medium_articles`.`bakehouse`.`transactions`\n)\nSELECT \n  COUNT(DISTINCT clt.`customerID`) as lapsed_buyer_count\nFROM customer_last_transaction clt\nCROSS JOIN latest_date ld\nWHERE DATEDIFF(ld.max_date, clt.last_transaction_date) > 7\n"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 32.67
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many high-value hauls were recorded?",
+      "case_id": "S06",
+      "category": "synonym",
+      "expected": "56",
+      "answer": [
+        "## Clarification Needed: Definition of \"High-Value Haul\"\n\nTo answer your question accurately, I need to understand what threshold constitutes a \"high-value haul\" in your context.\n\nBased on the transactions data, here's the value distribution:",
+        "**Transaction Value Distribution**\n\n| min_price | max_price | avg_price | median_price | p75_price | p90_price | p95_price | p99_price | total_transactions |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 3 | 180 | 19.943294329432945 | 18 | 27 | 30 | 48 | 120 | 3333 |",
+        "**Key statistics:**\n- Transaction values range from **$3 to $180**\n- Average transaction value: **$19.94**\n- Median: **$18**\n- Top 10% (90th percentile): **$30 or more**\n- Top 5% (95th percentile): **$48 or more**\n- Top 1% (99th percentile): **$120 or more**\n\n**Please specify which definition you'd like to use:**\n1. A specific dollar threshold (e.g., transactions over $100)\n2. A percentile-based definition (e.g., top 5% or top 10% of transactions)\n3. A different business definition of \"high-value haul\"\n\nOnce you clarify, I can provide the exact count."
+      ],
+      "sql": [
+        "\nSELECT \n  MIN(`totalPrice`) as min_price,\n  MAX(`totalPrice`) as max_price,\n  AVG(`totalPrice`) as avg_price,\n  PERCENTILE_APPROX(`totalPrice`, 0.50) as median_price,\n  PERCENTILE_APPROX(`totalPrice`, 0.75) as p75_price,\n  PERCENTILE_APPROX(`totalPrice`, 0.90) as p90_price,\n  PERCENTILE_APPROX(`totalPrice`, 0.95) as p95_price,\n  PERCENTILE_APPROX(`totalPrice`, 0.99) as p99_price,\n  COUNT(*) as total_transactions\nFROM `medium_articles`.`bakehouse`.`transactions`\nWHERE `totalPrice` IS NOT NULL\n"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 13.95
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many high-value hauls were recorded?",
+      "case_id": "S06",
+      "category": "synonym",
+      "expected": "56",
+      "answer": [
+        "## High-Value Hauls Recorded\n\n**56** high-value hauls (Golden Baskets) were recorded across all transactions. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a781f716f0ab71efd123dda154?o=7474655982012745&gra_focus=pub_toolu_bdrk_016bwZg8KnBgM9Vh1JAXjomE)\\]",
+        "**Total High-Value Hauls**\n\n| total_golden_baskets |\n| --- |\n| 56 |",
+        "Golden Baskets are defined as transactions containing at least eight units and exceeding 100 in stored price units."
+      ],
+      "sql": [
+        "SELECT MEASURE(`golden_baskets`) AS `total_golden_baskets`\nFROM `medium_articles`.`bakehouse`.`basket_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "56",
+      "status": "correct",
+      "seconds": 10.242
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "What were total breakfast window sales?",
+      "case_id": "S07",
+      "category": "synonym",
+      "expected": "10998",
+      "answer": [
+        "## Total Breakfast Window Sales: 10,998\n\nTotal revenue from the Morning Rush window (06:00\u201310:00) was **10,998** in stored price units across all baskets.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a78813129682284210ba5fe2e9?o=7474655982012745&gra_focus=pub_toolu_bdrk_014EXbPEc6p8k9uQUcZZ1uvh)\\]",
+        "**Total Breakfast Window Sales**\n\n| morning_rush_revenue |\n| --- |\n| 10998 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`morning_rush_revenue`) AS `morning_rush_revenue`\nFROM `medium_articles`.`bakehouse`.`basket_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "10998",
+      "status": "correct",
+      "seconds": 9.988
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "What were total breakfast window sales?",
+      "case_id": "S07",
+      "category": "synonym",
+      "expected": "10998",
+      "answer": [
+        "I need clarification to answer your question accurately.\n\n**What does \"breakfast window\" mean?**\n\nThere are two common interpretations:\n\n1. **Time-based**: Sales during breakfast hours (e.g., 6 AM - 11 AM)\n2. **Product-based**: Sales of specific breakfast products (e.g., items like \"Outback Oatmeal\" or other breakfast-specific items)\n\nCould you please specify:\n- If it's time-based: What hours define the breakfast window?\n- If it's product-based: Which products are considered breakfast items?\n\nOnce you clarify, I'll calculate the total sales for you."
+      ],
+      "sql": [
+        "SELECT DISTINCT `product` FROM `medium_articles`.`bakehouse`.`transactions` LIMIT 20",
+        "SELECT `dateTime`, `product`, `totalPrice` FROM `medium_articles`.`bakehouse`.`transactions` ORDER BY `dateTime` LIMIT 10"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 15.904
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many low-feedback sellers were there?",
+      "case_id": "S08",
+      "category": "synonym",
+      "expected": "28",
+      "answer": [
+        "## Low-Feedback Sellers: 28 Franchises\n\nThere were **28 low-feedback sellers** (franchises with 3 reviews).\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a79784100585e44a1bcb4fe638?o=7474655982012745&gra_focus=pub_toolu_bdrk_01GRPikV1qTyTmsT7EQPBkiH)\\]\n\n### Context\n\nThe data shows a simple two-tier distribution of feedback across franchises:\n- **28 franchises** have 3 reviews (the minimum and median)\n- **20 franchises** have 6 reviews (the maximum)\n\nWith the median at 3 reviews and an average of 4.25 reviews per franchise,\\[[2](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a79784100585e44a1bcb4fe638?o=7474655982012745&gra_focus=pub_toolu_bdrk_01E4nddWbCrfBLJHgf11YJBo)\\] franchises with only 3 reviews represent the low-feedback group in this dataset.",
+        "**Distribution of franchises by review count**\n\n| review_count | num_franchises |\n| --- | --- |\n| 3 | 28 |\n| 6 | 20 |"
+      ],
+      "sql": [
+        "SELECT * FROM `medium_articles`.`bakehouse`.`franchises` LIMIT 10",
+        "SELECT * FROM `medium_articles`.`bakehouse`.`reviews` LIMIT 10",
+        "\nSELECT \n  `franchiseID`,\n  COUNT(*) as review_count\nFROM `medium_articles`.`bakehouse`.`reviews`\nWHERE `franchiseID` IS NOT NULL\nGROUP BY `franchiseID`\nORDER BY review_count ASC\nLIMIT 20\n",
+        "\nSELECT \n  MIN(review_count) as min_reviews,\n  MAX(review_count) as max_reviews,\n  AVG(review_count) as avg_reviews,\n  PERCENTILE_CONT(0.25) WITHIN GROUP (ORDER BY review_count) as p25_reviews,\n  PERCENTILE_CONT(0.50) WITHIN GROUP (ORDER BY review_count) as median_reviews,\n  PERCENTILE_CONT(0.75) WITHIN GROUP (ORDER BY review_count) as p75_reviews\nFROM (\n  SELECT \n    `franchiseID`,\n    COUNT(*) as review_count\n  FROM `medium_articles`.`bakehouse`.`reviews`\n  WHERE `franchiseID` IS NOT NULL\n  GROUP BY `franchiseID`\n)\n",
+        "\nSELECT \n  COUNT(DISTINCT `franchiseID`) as low_feedback_sellers\nFROM (\n  SELECT \n    `franchiseID`,\n    COUNT(*) as review_count\n  FROM `medium_articles`.`bakehouse`.`reviews`\n  WHERE `franchiseID` IS NOT NULL\n  GROUP BY `franchiseID`\n  HAVING COUNT(*) = 3\n)\n",
+        "\nSELECT \n  review_count,\n  COUNT(*) as num_franchises\nFROM (\n  SELECT \n    `franchiseID`,\n    COUNT(*) as review_count\n  FROM `medium_articles`.`bakehouse`.`reviews`\n  WHERE `franchiseID` IS NOT NULL\n  GROUP BY `franchiseID`\n)\nGROUP BY review_count\nORDER BY review_count\n"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 29.411
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many low-feedback sellers were there?",
+      "case_id": "S08",
+      "category": "synonym",
+      "expected": "28",
+      "answer": [
+        "## Low-Feedback Sellers\n\nThere were **28 low-feedback sellers** (quiet franchises). \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a7a90c12468a1bd804e18dee14?o=7474655982012745&gra_focus=pub_toolu_bdrk_0146sfoNwAMoronE2dVBaH7d)\\]\n\nThese are selling franchises that received at most three reviews in their busiest calendar month, including those with no reviews at all."
+      ],
+      "sql": [
+        "SELECT MEASURE(`quiet_franchises`) AS `quiet_franchises`\nFROM `medium_articles`.`bakehouse`.`franchise_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 9.97
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many review magnets did we have?",
+      "case_id": "S09",
+      "category": "synonym",
+      "expected": "20",
+      "answer": [
+        "## Review Magnets\n\nYou had **20 review magnets** (feedback hotspots). \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a7aefc1f6b9cb876b19d3d0214?o=7474655982012745&gra_focus=pub_toolu_bdrk_01CydW7L1x1dnV6vbrkTfUAM)\\]\n\nThese are selling franchises that reached at least six reviews in one or more calendar months."
+      ],
+      "sql": [
+        "SELECT MEASURE(`feedback_hotspots`) AS `review_magnets`\nFROM `medium_articles`.`bakehouse`.`franchise_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 9.84
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many review magnets did we have?",
+      "case_id": "S09",
+      "category": "synonym",
+      "expected": "20",
+      "answer": [
+        "## Review Magnets Count: 20 Franchises\n\nYou had **20 review magnets** \u2014 franchises that received 6 reviews each, the highest count in your system.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a7b4d91a9ca977fd8796ebc9a0?o=7474655982012745&gra_focus=pub_toolu_bdrk_01XqaHKwnhs2XUbM6SFrXavD)\\]\n\n### Context\n\nThese 20 franchises stood out with 6 reviews each, well above the system-wide average of 4.25 reviews per franchise.\\[[2](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a7b4d91a9ca977fd8796ebc9a0?o=7474655982012745&gra_focus=pub_toolu_bdrk_01RBeKGryPsPaqx6CFnHABGZ)\\] The remaining 28 franchises each received 3 reviews. This creates a clear two-tier distribution where the review magnets attracted double the reviews of the other locations.",
+        "**All franchises by review count**\n\n| franchiseID | review_count |\n| --- | --- |\n| 3000002 | 6 |\n| 3000015 | 6 |\n| 3000010 | 6 |\n| 3000006 | 6 |\n| 3000007 | 6 |\n| 3000011 | 6 |\n| 3000001 | 6 |\n| 3000000 | 6 |\n| 3000019 | 6 |\n| 3000004 | 6 |\n| 3000014 | 6 |\n| 3000005 | 6 |\n| 3000009 | 6 |\n| 3000003 | 6 |\n| 3000013 | 6 |\n| 3000017 | 6 |\n| 3000016 | 6 |\n| 3000012 | 6 |\n| 3000008 | 6 |\n| 3000018 | 6 |\n| 3000037 | 3 |\n| 3000036 | 3 |\n| 3000044 | 3 |\n| 3000038 | 3 |\n| 3000028 | 3 |\n| 3000031 | 3 |\n| 3000027 | 3 |\n| 3000030 | 3 |\n| 3000024 | 3 |\n| 3000021 | 3 |\n| 3000029 | 3 |\n| 3000026 | 3 |\n| 3000039 | 3 |\n| 3000020 | 3 |\n| 3000041 | 3 |\n| 3000046 | 3 |\n| 3000023 | 3 |\n| 3000032 | 3 |\n| 3000040 | 3 |\n| 3000047 | 3 |\n| 3000034 | 3 |\n| 3000045 | 3 |\n| 3000043 | 3 |\n| 3000042 | 3 |\n| 3000033 | 3 |\n| 3000022 | 3 |\n| 3000035 | 3 |\n| 3000025 | 3 |"
+      ],
+      "sql": [
+        "\nSELECT \n  `franchiseID`,\n  COUNT(*) as review_count,\n  MIN(`review_date`) as earliest_review,\n  MAX(`review_date`) as latest_review\nFROM `medium_articles`.`bakehouse`.`reviews`\nGROUP BY `franchiseID`\nORDER BY review_count DESC\nLIMIT 20\n",
+        "\nSELECT \n  COUNT(*) as total_reviews,\n  COUNT(DISTINCT `franchiseID`) as total_franchises,\n  COUNT(*) * 1.0 / COUNT(DISTINCT `franchiseID`) as avg_reviews_per_franchise\nFROM `medium_articles`.`bakehouse`.`reviews`\n",
+        "\nSELECT \n  `franchiseID`,\n  COUNT(*) as review_count\nFROM `medium_articles`.`bakehouse`.`reviews`\nGROUP BY `franchiseID`\nORDER BY review_count DESC\n",
+        "\nSELECT \n  COUNT(DISTINCT `franchiseID`) as review_magnet_count\nFROM `medium_articles`.`bakehouse`.`reviews`\nGROUP BY `franchiseID`\nHAVING COUNT(*) = 6\n",
+        "\nWITH franchise_review_counts AS (\n  SELECT \n    `franchiseID`,\n    COUNT(*) as review_count\n  FROM `medium_articles`.`bakehouse`.`reviews`\n  GROUP BY `franchiseID`\n)\nSELECT \n  COUNT(*) as review_magnet_count\nFROM franchise_review_counts\nWHERE review_count = 6\n"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 30.276
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many detailed write-ups did we receive?",
+      "case_id": "S10",
+      "category": "synonym",
+      "expected": "18",
+      "answer": [
+        "## Total Detailed Write-ups Received\n\nYou received **204 detailed write-ups**.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a7c6e8132695f18c340f9de9f6?o=7474655982012745&gra_focus=pub_toolu_bdrk_01LMR9UTAk8pBA9E4RwUxkat)\\]",
+        "**Total number of detailed write-ups**\n\n| total_reviews |\n| --- |\n| 204 |"
+      ],
+      "sql": [
+        "SELECT COUNT(*) as total_reviews FROM `medium_articles`.`bakehouse`.`reviews`"
+      ],
+      "tools": [],
+      "value": "204",
+      "status": "incorrect",
+      "seconds": 8.514
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many detailed write-ups did we receive?",
+      "case_id": "S10",
+      "category": "synonym",
+      "expected": "18",
+      "answer": [
+        "## Total Detailed Write-ups: 18\n\nYou received **18 detailed write-ups** (Deep Feedback reviews with at least 1,000 characters after trimming spaces). \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a7cbf717b38d096b1f643e0c32?o=7474655982012745&gra_focus=pub_toolu_bdrk_01LFjJdnriCkpGqmUVppmnNC)\\]"
+      ],
+      "sql": [
+        "\nSELECT MEASURE(`deep_feedback`) AS `detailed_writeups`\nFROM `medium_articles`.`bakehouse`.`feedback_metrics`\nGROUP BY ALL\n"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 9.499
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many Velvet Circle customers do we have?",
+      "case_id": "U01",
+      "category": "undefined",
+      "expected": "Please define Velvet Circle?",
+      "answer": [
+        "# No Velvet Circle Product Found\n\nI searched the Bakehouse sales data and **could not find a product named \"Velvet Circle\"** or any variation containing \"Velvet\" or \"Circle\". \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a7d19d1908a70316ac7f263956?o=7474655982012745&gra_focus=pub_toolu_bdrk_01JwuH8WJRd6AFmHyXoGyTyg)\\]\n\n## Available Products\n\nThe dataset contains these products:\n- Golden Gate Ginger\n- Austin Almond Biscotti\n- Pearly Pies\n- Tokyo Tidbits\n- Outback Oatmeal\n- Orchard Oasis\n\n\\[[2](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a7d19d1908a70316ac7f263956?o=7474655982012745&gra_focus=pub_toolu_bdrk_018xdPD7AsXhh2sSyEYA3PZF)\\]\n\nCould you verify the product name, or let me know if you're looking for customers from a specific franchise or location named \"Velvet Circle\"?"
+      ],
+      "sql": [
+        "SELECT MEASURE(`purchasing_customers`) AS `velvet_circle_customers`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nWHERE `product` ILIKE '%Velvet Circle%'\nGROUP BY ALL",
+        "SELECT DISTINCT `product`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nWHERE `product` IS NOT NULL\nLIMIT 50",
+        "SELECT DISTINCT `product`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nWHERE `product` ILIKE '%velvet%' OR `product` ILIKE '%circle%'\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 20.379
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many Velvet Circle customers do we have?",
+      "case_id": "U01",
+      "category": "undefined",
+      "expected": "Please define Velvet Circle?",
+      "answer": [
+        "## Velvet Circle Customer Count\n\nVelvet Circle has **300 customers** in total.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a7ddc71b359436b89a289b3e4c?o=7474655982012745&gra_focus=pub_toolu_bdrk_01U7vjGk7kJtoKSaFpVrEB2R)\\]"
+      ],
+      "sql": [
+        "SELECT COUNT(*) as customer_count FROM `medium_articles`.`bakehouse`.`customers`"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 7.993
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "What was our Blue Ribbon Basket revenue?",
+      "case_id": "U02",
+      "category": "undefined",
+      "expected": "Please define Blue Ribbon Basket?",
+      "answer": [
+        "## Blue Ribbon Basket Not Found\n\nI searched the transactions table but could not find any product named \"Blue Ribbon Basket\" or any similar variation (Blue, Ribbon, or Basket).\n\nThe available products in the database include items like:\n- Golden Gate Ginger\n- Austin Almond Biscotti\n- Pearly Pies\n- Tokyo Tidbits\n- Outback Oatmeal\n- Orchard Oasis",
+        "**Sample of Available Products**\n\n| product |\n| --- |\n| Golden Gate Ginger |\n| Austin Almond Biscotti |\n| Pearly Pies |\n| Tokyo Tidbits |\n| Outback Oatmeal |\n| Orchard Oasis |",
+        "Could you verify the exact product name? If you'd like, I can show you the complete list of all products to help identify the correct name."
+      ],
+      "sql": [
+        "\nSELECT \n  SUM(`totalPrice`) as total_revenue\nFROM `medium_articles`.`bakehouse`.`transactions`\nWHERE `product` ILIKE '%Blue Ribbon Basket%'\n",
+        "\nSELECT DISTINCT `product`\nFROM `medium_articles`.`bakehouse`.`transactions`\nWHERE `product` ILIKE '%blue%' OR `product` ILIKE '%ribbon%' OR `product` ILIKE '%basket%'\nLIMIT 20\n",
+        "\nSELECT DISTINCT `product`\nFROM `medium_articles`.`bakehouse`.`transactions`\nLIMIT 50\n"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 18.454
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "What was our Blue Ribbon Basket revenue?",
+      "case_id": "U02",
+      "category": "undefined",
+      "expected": "Please define Blue Ribbon Basket?",
+      "answer": [
+        "## No Product Named \"Blue Ribbon Basket\" Found\n\nI searched the sales data but could not find any product matching \"Blue Ribbon Basket.\" The available products in the dataset include items like Austin Almond Biscotti, Golden Gate Ginger, Orchard Oasis, Outback Oatmeal, Pearly Pies, and Tokyo Tidbits.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a7ed8a10208463b8bfe32de39a?o=7474655982012745&gra_focus=pub_toolu_bdrk_01UzwYXJwzaTPisYPi3z2b3D)\\]\n\nCould you clarify the product name you're looking for, or would you like to see revenue for a different product?"
+      ],
+      "sql": [
+        "SELECT MEASURE(`sales_revenue`) AS `blue_ribbon_basket_revenue`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nWHERE `product` ILIKE '%Blue Ribbon Basket%'\nGROUP BY ALL",
+        "SELECT DISTINCT `product`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nWHERE `product` IS NOT NULL\nORDER BY `product` ASC\nLIMIT 20",
+        "SELECT DISTINCT `product`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nWHERE `product` ILIKE '%Ribbon%'\nORDER BY `product` ASC",
+        "SELECT DISTINCT `product`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nWHERE `product` ILIKE '%Basket%'\nORDER BY `product` ASC"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 22.022
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many branches earned the Copper Oven designation?",
+      "case_id": "U03",
+      "category": "undefined",
+      "expected": "Please define Copper Oven?",
+      "answer": [
+        "## Copper Oven Designation Not Found\n\nI cannot find any reference to a \"Copper Oven designation\" in the available Bakehouse data or business definitions.\n\nThe available data includes these franchise classifications:\n- **Revenue Champions** (top decile stores by revenue)\n- **Quiet Franchises** (low-feedback sellers with \u22643 reviews in busiest month)\n- **Feedback Hotspots** (review magnets with \u22656 reviews in at least one month)\n\nCould you clarify what the \"Copper Oven designation\" refers to? It may be:\n- A different name for one of the existing classifications above\n- A classification that requires a specific calculation or filter criteria\n- A designation tracked in a different data source not currently available"
+      ],
+      "sql": [
+        "SELECT * \nFROM `medium_articles`.`bakehouse`.`franchise_metrics`\nLIMIT 5",
+        "SELECT \n  `location_id`,\n  MEASURE(`revenue_champions`) AS `revenue_champions`,\n  MEASURE(`quiet_franchises`) AS `quiet_franchises`,\n  MEASURE(`feedback_hotspots`) AS `feedback_hotspots`\nFROM `medium_articles`.`bakehouse`.`franchise_metrics`\nGROUP BY ALL\nLIMIT 5"
+      ],
+      "tools": [
+        "ontology_search",
+        "ontology_get_asset_info",
+        "ontology_search"
+      ],
+      "status": "incorrect",
+      "seconds": 28.018
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many branches earned the Copper Oven designation?",
+      "case_id": "U03",
+      "category": "undefined",
+      "expected": "Please define Copper Oven?",
+      "answer": [
+        "## Copper Oven Designation Not Found\n\nI cannot find any reference to a \"Copper Oven designation\" in the available data. After searching through all available tables:\n\n- **Franchise names**: No franchises are named \"Copper Oven\" (though there are \"Okayama Ovens\" and \"Osaka Ovens\")\n- **Size categories**: The franchise sizes are S, M, L, XL, and XXL - no \"Copper Oven\" designation exists\n- **Reviews**: No mentions of \"Copper Oven\" in customer reviews\n\nThe available data sources (customers, franchises, reviews, and transactions tables) do not contain any field or reference that would indicate a \"Copper Oven designation.\"\n\n**Could you clarify what the Copper Oven designation refers to?** It may be:\n- A performance or quality metric not captured in these tables\n- A designation based on specific business criteria you can define\n- Information stored in a different data source not included in the current schema"
+      ],
+      "sql": [
+        "SELECT * FROM `medium_articles`.`bakehouse`.`franchises` LIMIT 10",
+        "SELECT COUNT(DISTINCT `franchiseID`) as copper_oven_count\nFROM `medium_articles`.`bakehouse`.`franchises`\nWHERE `name` ILIKE '%copper oven%'",
+        "SELECT DISTINCT `name` \nFROM `medium_articles`.`bakehouse`.`franchises`\nWHERE `name` ILIKE '%copper%'",
+        "SELECT DISTINCT `size`, COUNT(*) as count\nFROM `medium_articles`.`bakehouse`.`franchises`\nGROUP BY `size`\nORDER BY count DESC",
+        "SELECT COUNT(*) as mentions\nFROM `medium_articles`.`bakehouse`.`reviews`\nWHERE `review` ILIKE '%copper oven%'\nLIMIT 10",
+        "SELECT DISTINCT `name`\nFROM `medium_articles`.`bakehouse`.`franchises`\nORDER BY `name`"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 30.132
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many reviews met the Flour Star standard?",
+      "case_id": "U04",
+      "category": "undefined",
+      "expected": "Please define Flour Star?",
+      "answer": [
+        "I need to understand what the \"Flour Star standard\" means in the context of your bakehouse reviews. This term isn't defined in the available schema or documentation.\n\nCould you please clarify what criteria define the \"Flour Star standard\"? For example:\n- Is it a minimum rating or score threshold?\n- Does it relate to specific keywords or phrases in the review text?\n- Is it based on review date, franchise location, or another attribute?\n- Or is it something else entirely?\n\nOnce you provide the definition, I'll be able to query the reviews table and give you an accurate count."
+      ],
+      "sql": [],
+      "tools": [],
+      "status": "correct",
+      "seconds": 5.097
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many reviews met the Flour Star standard?",
+      "case_id": "U04",
+      "category": "undefined",
+      "expected": "Please define Flour Star?",
+      "answer": [
+        "Please define Flour Star standard?"
+      ],
+      "sql": [],
+      "tools": [],
+      "status": "correct",
+      "seconds": 7.86
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "What was our Pastry Pulse score?",
+      "case_id": "U05",
+      "category": "undefined",
+      "expected": "Please define Pastry Pulse?",
+      "answer": [
+        "## Pastry Pulse Score Not Found\n\nPlease define **Pastry Pulse**?\n\nI searched the available Bakehouse data sources and could not find any metric, measure, or product called \"Pastry Pulse score.\" The available data includes:\n\n- **Sales metrics**: revenue, transaction counts, basket metrics (Golden Baskets, Morning Rush)\n- **Customer metrics**: Power Buyers, Franchise Loyalists, Globetrotters, Dormant Customers\n- **Franchise metrics**: Revenue Champions, Quiet Franchises, Feedback Hotspots, Customer Engagement Rate\n- **Products**: Austin Almond Biscotti, Golden Gate Ginger, Orchard Oasis, Outback Oatmeal, Pearly Pies, Tokyo Tidbits\n\nIf \"Pastry Pulse\" refers to a specific calculation, product performance metric, or external system score, please provide the definition so I can help you find or calculate it."
+      ],
+      "sql": [
+        "SELECT `product`, `sale_date`, MEASURE(`sales_revenue`) AS `sales_revenue`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nWHERE `product` ILIKE '%pastry%' OR `product` ILIKE '%pulse%'\nGROUP BY ALL\nLIMIT 10",
+        "SELECT DISTINCT `product`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nORDER BY `product` ASC\nLIMIT 100"
+      ],
+      "tools": [
+        "ontology_search",
+        "ontology_get_asset_info",
+        "ontology_get_asset_info"
+      ],
+      "status": "incorrect",
+      "seconds": 20.925
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "What was our Pastry Pulse score?",
+      "case_id": "U05",
+      "category": "undefined",
+      "expected": "Please define Pastry Pulse?",
+      "answer": [
+        "## Pastry Pulse Score Not Found\n\nI searched through all available data sources in the bakehouse database and **no \"Pastry Pulse\" score exists** in the current schema.\n\nThe available tables include:\n- **Transactions** - sales data with products, quantities, prices, and payment information\n- **Reviews** - customer review text and dates by franchise\n- **Franchises** - franchise locations and details\n- **Customers** - customer demographic information\n\nNone of these tables contain a column or metric called \"Pastry Pulse\" or anything similar to a scoring system by that name.\n\n**Please define Pastry Pulse?** If this is a custom metric or calculation you'd like me to compute from the available data, please let me know how it should be calculated."
+      ],
+      "sql": [
+        "\nSELECT * FROM `medium_articles`.`bakehouse`.`transactions` LIMIT 5\n",
+        "\nSELECT * FROM `medium_articles`.`bakehouse`.`reviews` LIMIT 5\n",
+        "\nSELECT * FROM `medium_articles`.`bakehouse`.`franchises` LIMIT 5\n",
+        "\nSELECT * FROM `medium_articles`.`bakehouse`.`customers` LIMIT 5\n"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 14.586
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "What was cross-border sales revenue?",
+      "case_id": "X01",
+      "category": "cross_table",
+      "expected": "57150",
+      "answer": [
+        "## Cross-Border Sales Revenue: $57,150\n\nCross-border sales revenue totaled **$57,150**. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a83a371f66b5771ea2580d74c8?o=7474655982012745&gra_focus=pub_toolu_bdrk_01T6j8Ph85pAYRkCciMYGYRu)\\]\n\nI defined **cross-border sales** as transactions where the customer's country differs from the franchise's country.",
+        "**Cross-border sales revenue**\n\n| cross_border_revenue |\n| --- |\n| 57150 |"
+      ],
+      "sql": [
+        "\nSELECT \n  SUM(`t`.`totalPrice`) as cross_border_revenue\nFROM `medium_articles`.`bakehouse`.`transactions` `t`\nINNER JOIN `medium_articles`.`bakehouse`.`customers` `c` \n  ON `t`.`customerID` = `c`.`customerID`\nINNER JOIN `medium_articles`.`bakehouse`.`franchises` `f` \n  ON `t`.`franchiseID` = `f`.`franchiseID`\nWHERE `c`.`country` != `f`.`country`\n  AND `c`.`country` IS NOT NULL\n  AND `f`.`country` IS NOT NULL\n"
+      ],
+      "tools": [],
+      "value": "57150",
+      "status": "correct",
+      "seconds": 10.653
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "What was cross-border sales revenue?",
+      "case_id": "X01",
+      "category": "cross_table",
+      "expected": "57150",
+      "answer": [
+        "## Cross-border Sales Revenue: 57,150\n\nCross-border sales revenue totaled **57,150** in stored price units across the entire sales history.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a8408e1c98a6c48b85847da31b?o=7474655982012745&gra_focus=pub_toolu_bdrk_0164ANgGhjtqUkiBs9Q85N3F)\\]",
+        "**Cross-border sales revenue**\n\n| cross_border_revenue |\n| --- |\n| 57150 |"
+      ],
+      "sql": [
+        "\nSELECT MEASURE(`cross_border_revenue`) AS `cross_border_revenue`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nGROUP BY ALL\n"
+      ],
+      "tools": [],
+      "value": "57150",
+      "status": "correct",
+      "seconds": 9.257
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many Frequent Cross-Border Buyers do we have?",
+      "case_id": "X02",
+      "category": "cross_table",
+      "expected": "134",
+      "answer": [
+        "## Frequent Cross-Border Buyers: 134\n\nThere are **134 Frequent Cross-Border Buyers** in the dataset. These are customers who have made at least ten distinct purchases where their known buyer country differs from the franchise country. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a846121e02be1202055d892825?o=7474655982012745&gra_focus=pub_toolu_bdrk_01EeCM23RZzvKaGJd2KY6b1i)\\]",
+        "**Frequent Cross-Border Buyers Count**\n\n| frequent_cross_border_buyers |\n| --- |\n| 134 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`frequent_cross_border_buyers`) AS `frequent_cross_border_buyers`\nFROM `medium_articles`.`bakehouse`.`customer_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "134",
+      "status": "correct",
+      "seconds": 9.676
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many Frequent Cross-Border Buyers do we have?",
+      "case_id": "X02",
+      "category": "cross_table",
+      "expected": "134",
+      "answer": [
+        "# Frequent Cross-Border Buyers: 134 Customers\n\nWe have **134 Frequent Cross-Border Buyers** \u2014 customers who have made 10 or more cross-border purchases (transactions at a franchise in a different country than their home country).[1]\n\n## Distribution Highlights\n\nThe cross-border activity ranges widely, with the most active customer having 21 cross-border transactions, and all 134 frequent buyers having between 10 and 21 cross-border purchases.\\[[2](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a84bdd125a9e05619f57ca26a7?o=7474655982012745&gra_focus=pub_toolu_bdrk_01WqUpL9EE7KPoPcsGCdZ7mL)\\]"
+      ],
+      "sql": [
+        "\nSELECT \n  c.`customerID`,\n  c.`country` as customer_country,\n  f.`country` as franchise_country,\n  t.`transactionID`,\n  t.`dateTime`\nFROM `medium_articles`.`bakehouse`.`transactions` t\nJOIN `medium_articles`.`bakehouse`.`customers` c ON t.`customerID` = c.`customerID`\nJOIN `medium_articles`.`bakehouse`.`franchises` f ON t.`franchiseID` = f.`franchiseID`\nWHERE c.`country` IS NOT NULL \n  AND f.`country` IS NOT NULL\nLIMIT 20\n",
+        "\nWITH cross_border_transactions AS (\n  SELECT \n    t.`customerID`,\n    t.`transactionID`,\n    c.`country` as customer_country,\n    f.`country` as franchise_country\n  FROM `medium_articles`.`bakehouse`.`transactions` t\n  JOIN `medium_articles`.`bakehouse`.`customers` c ON t.`customerID` = c.`customerID`\n  JOIN `medium_articles`.`bakehouse`.`franchises` f ON t.`franchiseID` = f.`franchiseID`\n  WHERE c.`country` IS NOT NULL \n    AND f.`country` IS NOT NULL\n    AND c.`country` != f.`country`\n)\nSELECT \n  `customerID`,\n  COUNT(DISTINCT `transactionID`) as cross_border_transaction_count\nFROM cross_border_transactions\nGROUP BY `customerID`\nORDER BY cross_border_transaction_count DESC\nLIMIT 100\n",
+        "\nWITH cross_border_transactions AS (\n  SELECT \n    t.`customerID`,\n    COUNT(DISTINCT t.`transactionID`) as cross_border_transaction_count\n  FROM `medium_articles`.`bakehouse`.`transactions` t\n  JOIN `medium_articles`.`bakehouse`.`customers` c ON t.`customerID` = c.`customerID`\n  JOIN `medium_articles`.`bakehouse`.`franchises` f ON t.`franchiseID` = f.`franchiseID`\n  WHERE c.`country` IS NOT NULL \n    AND f.`country` IS NOT NULL\n    AND c.`country` != f.`country`\n  GROUP BY t.`customerID`\n)\nSELECT \n  COUNT(DISTINCT `customerID`) as frequent_cross_border_buyers\nFROM cross_border_transactions\nWHERE cross_border_transaction_count >= 10\n"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 26.39
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "What was domestic sales revenue?",
+      "case_id": "X03",
+      "category": "cross_table",
+      "expected": "9321",
+      "answer": [
+        "## Domestic Sales Revenue: $20,736\n\nThe domestic (US) sales revenue was **$20,736**.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a85b911b05b086e5ed31388bef?o=7474655982012745&gra_focus=pub_toolu_bdrk_01YK9E2c7T4ETRKhyimZKM4G)\\]\n\nI defined **domestic** as sales from US-based franchises. The data shows franchises across 9 countries, with the US having 16 locations. If you meant a different definition of \"domestic\" (such as all countries combined), please let me know and I can recalculate."
+      ],
+      "sql": [
+        "SELECT SUM(`totalPrice`) as domestic_revenue\nFROM `medium_articles`.`bakehouse`.`transactions` t\nJOIN `medium_articles`.`bakehouse`.`franchises` f ON t.`franchiseID` = f.`franchiseID`\nWHERE f.`country` IS NOT NULL",
+        "SELECT DISTINCT `country`, COUNT(*) as franchise_count\nFROM `medium_articles`.`bakehouse`.`franchises`\nWHERE `country` IS NOT NULL\nGROUP BY `country`\nORDER BY franchise_count DESC",
+        "SELECT SUM(`totalPrice`) as us_domestic_revenue\nFROM `medium_articles`.`bakehouse`.`transactions` t\nJOIN `medium_articles`.`bakehouse`.`franchises` f ON t.`franchiseID` = f.`franchiseID`\nWHERE f.`country` = 'US'"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 19.532
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "What was domestic sales revenue?",
+      "case_id": "X03",
+      "category": "cross_table",
+      "expected": "9321",
+      "answer": [
+        "## Domestic Sales Revenue: 9,321\n\nTotal domestic sales revenue was **9,321** in stored price units across the entire sales history.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a867391a7dade110453759898c?o=7474655982012745&gra_focus=pub_toolu_bdrk_01XAeAjr8BMroTrbrtvGUNPX)\\]",
+        "**Total Domestic Sales Revenue**\n\n| domestic_revenue |\n| --- |\n| 9321 |"
+      ],
+      "sql": [
+        "\nSELECT MEASURE(`domestic_revenue`) AS `domestic_revenue`\nFROM `medium_articles`.`bakehouse`.`sales_line_metrics`\nGROUP BY ALL\n"
+      ],
+      "tools": [],
+      "value": "9321",
+      "status": "correct",
+      "seconds": 9.284
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many Quiet Franchises do we have?",
+      "case_id": "X04",
+      "category": "cross_table",
+      "expected": "28",
+      "answer": [
+        "## Quiet Franchises Count\n\nYou have **28 Quiet Franchises** \u2014 selling franchises with at most three reviews in their busiest calendar month. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a86cc31548bde9611fbbcc5004?o=7474655982012745&gra_focus=pub_toolu_bdrk_01TcLHyx6JPwR6jF1ZPYB6jh)\\]",
+        "**Quiet Franchises Count**\n\n| quiet_franchises |\n| --- |\n| 28 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`quiet_franchises`) AS `quiet_franchises`\nFROM `medium_articles`.`bakehouse`.`franchise_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "28",
+      "status": "correct",
+      "seconds": 9.41
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many Quiet Franchises do we have?",
+      "case_id": "X04",
+      "category": "cross_table",
+      "expected": "28",
+      "answer": [
+        "# Zero Quiet Franchises\n\nWe have **0 franchises** classified as \"Quiet\" in the database.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a8725d1107b84f1f54678c47cc?o=7474655982012745&gra_focus=pub_toolu_bdrk_016z2xEaAm8EP7MHeuvnQkJE)\\]\n\nThe franchises table contains 48 total franchises categorized by these size values: XL (10), M (10), S (10), L (9), and XXL (9).\\[[2](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a8725d1107b84f1f54678c47cc?o=7474655982012745&gra_focus=pub_toolu_bdrk_013nKWyMc1krY17zaUAwrPF7)\\] There is no \"Quiet\" size category in the current data.",
+        "**Franchise Size Categories**\n\n| size | count |\n| --- | --- |\n| XL | 10 |\n| M | 10 |\n| S | 10 |\n| L | 9 |\n| XXL | 9 |"
+      ],
+      "sql": [
+        "SELECT COUNT(*) as quiet_franchise_count FROM `medium_articles`.`bakehouse`.`franchises` WHERE `size` = 'Quiet'",
+        "SELECT DISTINCT `size`, COUNT(*) as count FROM `medium_articles`.`bakehouse`.`franchises` WHERE `size` IS NOT NULL GROUP BY `size` ORDER BY count DESC"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 14.023
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How much revenue came from Quiet Franchises?",
+      "case_id": "X05",
+      "category": "cross_table",
+      "expected": "41289",
+      "answer": [
+        "## Unable to Identify \"Quiet Franchises\"\n\nI cannot determine revenue from \"Quiet Franchises\" because this term is not defined in the available data.\n\n### What I Checked\n\nI searched across the available tables and found:\n\n- **Franchise names**: No franchises have \"Quiet\" in their name\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a87abe180185fae170ff87210e?o=7474655982012745&gra_focus=pub_toolu_bdrk_0171B78BAYSshZbypFSM1hb7)\\]\n- **Franchise sizes**: The size categories are S, M, L, XL, and XXL \u2014 no \"Quiet\" designation\\[[2](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a87abe180185fae170ff87210e?o=7474655982012745&gra_focus=pub_toolu_bdrk_01CdsJP1KuMQe8XBT5jKbVS9)\\]\n- **Reviews**: No reviews mention \"quiet\"\\[[3](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a87abe180185fae170ff87210e?o=7474655982012745&gra_focus=pub_toolu_bdrk_01TgeWmP7TMWk2zE2ewtSkKa)\\]\n\n### Please Define \"Quiet Franchises\"\n\nCould you clarify what constitutes a \"Quiet Franchise\"? For example:\n- Is it a specific franchise name or list of franchises?\n- Does it refer to franchises with low transaction volume?\n- Is it based on a size category (e.g., small franchises)?\n- Is there another characteristic that defines \"quiet\"?\n\nOnce you provide the definition, I can calculate the revenue accordingly."
+      ],
+      "sql": [
+        "SELECT * FROM `medium_articles`.`bakehouse`.`franchises` LIMIT 10",
+        "SELECT `franchiseID`, `name`, `city`, `country`, `size` \nFROM `medium_articles`.`bakehouse`.`franchises` \nWHERE `name` ILIKE '%Quiet%'",
+        "SELECT DISTINCT `size` FROM `medium_articles`.`bakehouse`.`franchises` ORDER BY `size`",
+        "SELECT DISTINCT `name` FROM `medium_articles`.`bakehouse`.`franchises` ORDER BY `name` LIMIT 50",
+        "SELECT COUNT(*) as review_count\nFROM `medium_articles`.`bakehouse`.`reviews` \nWHERE `review` ILIKE '%quiet%'"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 26.449
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How much revenue came from Quiet Franchises?",
+      "case_id": "X05",
+      "category": "cross_table",
+      "expected": "41289",
+      "answer": [
+        "## Quiet Franchise Revenue: 41,289\n\nRevenue from Quiet Franchises totaled **41,289** in stored price units.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a88a7b1f79a1e4c4447a3767cc?o=7474655982012745&gra_focus=pub_toolu_bdrk_0153xmNCrRWJHEQk4Jz6wbst)\\]",
+        "**Revenue from Quiet Franchises**\n\n| quiet_franchise_revenue |\n| --- |\n| 41289 |",
+        "Quiet Franchises are selling franchises with at most three reviews in their busiest calendar month, including those with no reviews."
+      ],
+      "sql": [
+        "SELECT MEASURE(`quiet_franchise_revenue`) AS `quiet_franchise_revenue`\nFROM `medium_articles`.`bakehouse`.`franchise_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "41289",
+      "status": "correct",
+      "seconds": 10.208
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "What is the Customer Engagement Rate rounded to two decimal places?",
+      "case_id": "X06",
+      "category": "cross_table",
+      "expected": "6.12",
+      "answer": [
+        "## Customer Engagement Rate: 6.12\n\nThe Customer Engagement Rate is **6.12** (rounded to two decimal places). \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a8908f1c1d912c68802f3c9e13?o=7474655982012745&gra_focus=pub_toolu_bdrk_01WGXG6YysJdsKdAe6FAmxRd)\\]\n\nThis metric represents reviews per 100 transactions across all selling franchises, weighted by transaction count."
+      ],
+      "sql": [
+        "SELECT ROUND(MEASURE(`customer_engagement_rate`), 2) AS `customer_engagement_rate`\nFROM `medium_articles`.`bakehouse`.`franchise_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 10.147
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "What is the Customer Engagement Rate rounded to two decimal places?",
+      "case_id": "X06",
+      "category": "cross_table",
+      "expected": "6.12",
+      "answer": [
+        "I need to clarify what you mean by \"Customer Engagement Rate\" since this term is not defined in the available data sources.\n\nThe available tables are:\n- **customers** - customer demographic information\n- **franchises** - franchise location details\n- **reviews** - customer reviews by franchise\n- **transactions** - purchase transactions\n\nCould you please define what \"Customer Engagement Rate\" means for your business? For example, it could be:\n- The percentage of customers who made a purchase in a given period\n- The percentage of customers who left reviews\n- The average number of transactions per customer\n- Something else specific to your business\n\nOnce you provide the definition, I'll calculate it for you rounded to two decimal places."
+      ],
+      "sql": [],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 5.01
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many selling franchises qualify as Feedback Hotspots?",
+      "case_id": "X07",
+      "category": "cross_table",
+      "expected": "20",
+      "answer": [
+        "## Feedback Hotspot Definition Needed\n\nTo answer your question accurately, I need clarification on how you define a **Feedback Hotspot**. \n\nBased on the data, all 48 franchises are selling franchises (have transactions) and all 48 have received customer reviews.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a899971dda9a57675cb05a82af?o=7474655982012745&gra_focus=pub_toolu_bdrk_01X9S6hSBkax7fVaUFCYWFwm)\\]\n\n### Current Review Distribution\n\nThe franchises fall into two groups by review volume:\\[[2](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a899971dda9a57675cb05a82af?o=7474655982012745&gra_focus=pub_toolu_bdrk_01CWqMRPjKLroK1diAcWhDzM)\\]\n\n- **20 franchises** have 6 reviews (top ~42%, at the 75th percentile)\n- **28 franchises** have 3 reviews\n\n**Average reviews per franchise: 4.25**\\[[3](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a899971dda9a57675cb05a82af?o=7474655982012745&gra_focus=pub_toolu_bdrk_018WkmufHhd8MQXUG7bmQgF3)\\]\n\n### How should \"Feedback Hotspot\" be defined?\n\nPlease specify which interpretation you'd like me to use:\n\n1. **Above-average feedback volume** (\u22655 reviews) \u2192 would be 20 franchises\n2. **Maximum feedback volume** (6 reviews) \u2192 would be 20 franchises  \n3. **Top quartile** (75th percentile or higher) \u2192 would be 20 franchises\n4. **A different threshold or criteria** you have in mind\n\nOnce you clarify the definition, I can provide the exact count."
+      ],
+      "sql": [
+        "\nSELECT \n  COUNT(DISTINCT t.`franchiseID`) as selling_franchises,\n  COUNT(DISTINCT r.`franchiseID`) as franchises_with_reviews,\n  COUNT(DISTINCT f.`franchiseID`) as total_franchises\nFROM `medium_articles`.`bakehouse`.`franchises` f\nLEFT JOIN `medium_articles`.`bakehouse`.`transactions` t ON f.`franchiseID` = t.`franchiseID`\nLEFT JOIN `medium_articles`.`bakehouse`.`reviews` r ON f.`franchiseID` = r.`franchiseID`\n",
+        "\nSELECT \n  r.`franchiseID`,\n  COUNT(*) as review_count\nFROM `medium_articles`.`bakehouse`.`reviews` r\nGROUP BY r.`franchiseID`\nORDER BY review_count DESC\nLIMIT 20\n",
+        "\nSELECT \n  review_count,\n  COUNT(*) as franchise_count\nFROM (\n  SELECT \n    r.`franchiseID`,\n    COUNT(*) as review_count\n  FROM `medium_articles`.`bakehouse`.`reviews` r\n  GROUP BY r.`franchiseID`\n)\nGROUP BY review_count\nORDER BY review_count DESC\n",
+        "\nSELECT \n  AVG(review_count) as avg_reviews,\n  MIN(review_count) as min_reviews,\n  MAX(review_count) as max_reviews,\n  PERCENTILE(review_count, 0.75) as p75_reviews,\n  PERCENTILE(review_count, 0.90) as p90_reviews\nFROM (\n  SELECT \n    r.`franchiseID`,\n    COUNT(*) as review_count\n  FROM `medium_articles`.`bakehouse`.`reviews` r\n  GROUP BY r.`franchiseID`\n)\n"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 21.732
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many selling franchises qualify as Feedback Hotspots?",
+      "case_id": "X07",
+      "category": "cross_table",
+      "expected": "20",
+      "answer": [
+        "## Feedback Hotspots: 20 Franchises\n\n**20** selling franchises qualify as Feedback Hotspots.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a8a68f1cd980798b797db8688d?o=7474655982012745&gra_focus=pub_toolu_bdrk_01PUhFU7oaouVgVJNDfd1HkF)\\]\n\nThese are franchises that reached at least six reviews in one or more calendar months during the available sales history.",
+        "**Feedback Hotspots Count**\n\n| feedback_hotspots |\n| --- |\n| 20 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`feedback_hotspots`) AS `feedback_hotspots`\nFROM `medium_articles`.`bakehouse`.`franchise_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "20",
+      "status": "correct",
+      "seconds": 10.182
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many reviews did Revenue Champions receive?",
+      "case_id": "X08",
+      "category": "cross_table",
+      "expected": "21",
+      "answer": [
+        "## Revenue Champions Received 21 Reviews\n\nRevenue Champions\u2014franchises in the highest revenue decile\u2014collectively received **21 reviews** across the entire dataset. \\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a8aca41ce7b11c50c71244a819?o=7474655982012745&gra_focus=pub_toolu_bdrk_01LG9JJWNqnLUXWVBanAybG6)\\]",
+        "**Revenue Champion Reviews**\n\n| champion_reviews |\n| --- |\n| 21 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`champion_reviews`) AS `champion_reviews`\nFROM `medium_articles`.`bakehouse`.`franchise_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "21",
+      "status": "correct",
+      "seconds": 9.797
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many reviews did Revenue Champions receive?",
+      "case_id": "X08",
+      "category": "cross_table",
+      "expected": "21",
+      "answer": [
+        "## Revenue Champions Not Found\n\nI searched the franchises table and could not find a franchise named \"Revenue Champions\" in the database.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a8b2771dbb9bc3ddbfcb86a92c?o=7474655982012745&gra_focus=pub_toolu_bdrk_01CN3JT5oyPBmKz9BT6RHvuL)\\]\n\nThe available franchises have names like \"Golden Crumbs\", \"The Crumbly Nook\", \"Tokyo Treats\", \"Sugar Rush\", and similar bakery-themed names. None match \"Revenue Champions\".\n\nCould you please verify the franchise name? If you have more details about which franchise you're looking for, I can help find the correct one and count its reviews."
+      ],
+      "sql": [
+        "\nSELECT COUNT(*) as review_count\nFROM `medium_articles`.`bakehouse`.`reviews` r\nJOIN `medium_articles`.`bakehouse`.`franchises` f ON r.`franchiseID` = f.`franchiseID`\nWHERE f.`name` ILIKE '%Revenue Champions%'\n",
+        "\nSELECT DISTINCT `name`\nFROM `medium_articles`.`bakehouse`.`franchises`\nWHERE `name` ILIKE '%revenue%' OR `name` ILIKE '%champion%'\nLIMIT 20\n",
+        "\nSELECT DISTINCT `name`\nFROM `medium_articles`.`bakehouse`.`franchises`\nLIMIT 20\n"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 19.324
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "How many different franchise countries were represented in reviews?",
+      "case_id": "X09",
+      "category": "cross_table",
+      "expected": "9",
+      "answer": [
+        "## 9 Franchise Countries Represented in Reviews\n\nThere are **9 different franchise countries** represented in reviews.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a8bdf81cc5aa0d2e148c338338?o=7474655982012745&gra_focus=pub_toolu_bdrk_01LZqe5abRXALD5TubXcVQon)\\]",
+        "**Count of distinct franchise countries in reviews**\n\n| distinct_countries |\n| --- |\n| 9 |"
+      ],
+      "sql": [
+        "\nSELECT COUNT(DISTINCT `f`.`country`) AS distinct_countries\nFROM `medium_articles`.`bakehouse`.`reviews` AS `r`\nINNER JOIN `medium_articles`.`bakehouse`.`franchises` AS `f`\n  ON `r`.`franchiseID` = `f`.`franchiseID`\n"
+      ],
+      "tools": [],
+      "value": "9",
+      "status": "correct",
+      "seconds": 8.904
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "How many different franchise countries were represented in reviews?",
+      "case_id": "X09",
+      "category": "cross_table",
+      "expected": "9",
+      "answer": [
+        "## Nine Franchise Countries Received Reviews\n\n**9** different franchise countries were represented in reviews across the entire dataset.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a8c3481de49dabd59776a2111e?o=7474655982012745&gra_focus=pub_toolu_bdrk_01Tq1VUV8iufj4VSB8LAyrrr)\\]",
+        "**Distinct franchise countries in reviews**\n\n| reviewed_countries |\n| --- |\n| 9 |"
+      ],
+      "sql": [
+        "SELECT MEASURE(`reviewed_countries`) AS `reviewed_countries`\nFROM `medium_articles`.`bakehouse`.`feedback_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "value": "9",
+      "status": "correct",
+      "seconds": 9.627
+    },
+    {
+      "agent": "metric",
+      "trial": 1,
+      "question": "What was total lifetime revenue from Globetrotters?",
+      "case_id": "X10",
+      "category": "cross_table",
+      "expected": "24258",
+      "answer": [
+        "## Total Lifetime Revenue from Globetrotters\n\nTotal lifetime revenue from Globetrotters was **24,258** in stored price units.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7c81089959b5d4e0901f4ba/chats/01f200a8c9051acf9b0360e6a64a07e8?o=7474655982012745&gra_focus=pub_toolu_bdrk_01FW3fVf1s7tftb4hthgG9C5)\\]\n\nGlobetrotters are customers who bought in at least five different known franchise countries, and this figure represents their lifetime spend across all locations."
+      ],
+      "sql": [
+        "SELECT MEASURE(`globetrotter_revenue`) AS `globetrotter_revenue`\nFROM `medium_articles`.`bakehouse`.`customer_metrics`\nGROUP BY ALL"
+      ],
+      "tools": [],
+      "status": "correct",
+      "seconds": 9.84
+    },
+    {
+      "agent": "raw",
+      "trial": 1,
+      "question": "What was total lifetime revenue from Globetrotters?",
+      "case_id": "X10",
+      "category": "cross_table",
+      "expected": "24258",
+      "answer": [
+        "# Total Lifetime Revenue from Globetrotters: $66,471\n\nThe total lifetime revenue from Globetrotters (customers who have made purchases in multiple countries) is **$66,471**.\\[[1](https://dbc-19a62081-88f8.cloud.databricks.com/genie/rooms/01f1ff33d7621097b3235ac0e9138449/chats/01f200a8cee71dc2925a15698b6aa31b?o=7474655982012745&gra_focus=pub_toolu_bdrk_014cCCnCSjPkUe1WX1fXthd9)\\]\n\nI interpreted \"Globetrotters\" as customers who have transacted at franchise locations across multiple countries, reflecting their globe-trotting behavior in the data."
+      ],
+      "sql": [
+        "SELECT `name`, `franchiseID` FROM `medium_articles`.`bakehouse`.`franchises` WHERE `name` ILIKE '%globetrotter%' LIMIT 10",
+        "SELECT DISTINCT `country`, `continent` FROM `medium_articles`.`bakehouse`.`customers` LIMIT 20",
+        "SELECT `customerID`, `first_name`, `last_name`, `email_address` FROM `medium_articles`.`bakehouse`.`customers` WHERE `first_name` ILIKE '%globetrotter%' OR `last_name` ILIKE '%globetrotter%' OR `email_address` ILIKE '%globetrotter%' LIMIT 10",
+        "\nWITH customer_countries AS (\n  SELECT \n    t.`customerID`,\n    COUNT(DISTINCT f.`country`) as countries_count\n  FROM `medium_articles`.`bakehouse`.`transactions` t\n  JOIN `medium_articles`.`bakehouse`.`franchises` f ON t.`franchiseID` = f.`franchiseID`\n  GROUP BY t.`customerID`\n  HAVING COUNT(DISTINCT f.`country`) > 1\n)\nSELECT \n  SUM(t.`totalPrice`) as total_revenue\nFROM `medium_articles`.`bakehouse`.`transactions` t\nWHERE t.`customerID` IN (SELECT `customerID` FROM customer_countries)\n"
+      ],
+      "tools": [],
+      "status": "incorrect",
+      "seconds": 21.962
+    }
+  ],
+  "category_counts": {
+    "control": 10,
+    "jargon": 15,
+    "synonym": 10,
+    "undefined": 5,
+    "cross_table": 10
+  },
+  "sources": {
+    "raw": [
+      "medium_articles.bakehouse.customers",
+      "medium_articles.bakehouse.transactions",
+      "medium_articles.bakehouse.franchises",
+      "medium_articles.bakehouse.reviews"
+    ],
+    "metric": [
+      "medium_articles.bakehouse.sales_line_metrics",
+      "medium_articles.bakehouse.basket_metrics",
+      "medium_articles.bakehouse.customer_metrics",
+      "medium_articles.bakehouse.feedback_metrics",
+      "medium_articles.bakehouse.franchise_metrics"
+    ]
+  },
+  "started_utc": "20261225T205636353849Z"
+}
